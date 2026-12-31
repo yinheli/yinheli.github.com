@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f4ee">
+  <script>
+    document.documentElement.classList.add('js');
+    window.addEventListener('load',function(){if(!window.__workbenchReady)document.documentElement.classList.remove('js')},{once:true});
+  </script>
+  <title>web3 几个安全相关名词 · 码农 Henry</title>
+  <meta name="description" content="敲代码，做产品，想些有的没的。">
+  <meta property="og:title" content="码农 Henry">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yinheli.com/blog/2024/web3-security-sss-tss-mpc-vss/">
+  <meta property="og:site_name" content="码农 Henry">
+  <meta property="og:image" content="https://yinheli.com/img/avatar.jpg">
+  <link rel="icon" type="image/png" href="https://yinheli.com/img/fav.png">
+  <link rel="apple-touch-icon" href="https://yinheli.com/img/fav.png">
+  <link rel="alternate" type="application/atom+xml" href="https://yinheli.com/atom.xml">
+  <link rel="stylesheet" href="https://yinheli.com/workbench.css?h=d3efe159deef85c6dd89">
+  
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+
+
+
+
+
+
+
+
+
+
+<header class="topnav">
+  <div class="wrap navrow">
+    <a class="logo" href="/"><img class="avatar" src="https://yinheli.com/img/avatar.jpg" alt="" width="36" height="36">码农 Henry</a>
+    <div class="navright">
+      <nav>
+        <a href="https://yinheli.com/portfolio/"><svg class="nav-ico ico-grid" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.2" y="2.2" width="4.8" height="4.8" rx="1.4"/><rect x="9" y="2.2" width="4.8" height="4.8" rx="1.4"/><rect x="2.2" y="9" width="4.8" height="4.8" rx="1.4"/><rect x="9" y="9" width="4.8" height="4.8" rx="1.4"/></svg>作品集</a>
+        <a href="https://yinheli.com/blog/" class="here"><svg class="nav-ico ico-pen" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13l.6-2.8L10.8 3a1.4 1.4 0 0 1 2 0l.2.2a1.4 1.4 0 0 1 0 2L5.8 12.4 3 13z"/><path d="M9.8 4l2.2 2.2"/></svg>手记</a>
+        <a href="https://yinheli.com/about/"><svg class="nav-ico ico-user" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.2" r="2.6"/><path d="M2.8 13.6c.6-2.4 2.7-3.8 5.2-3.8s4.6 1.4 5.2 3.8"/></svg>关于</a>
+      </nav>
+      <div class="nav-meta">
+        <a class="lang-link" href="/en/"><svg class="nav-ico ico-globe" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M1.8 8h12.4M8 1.8c1.8 1.7 2.8 3.9 2.8 6.2s-1 4.5-2.8 6.2M8 1.8C6.2 3.5 5.2 5.7 5.2 8s1 4.5 2.8 6.2"/></svg>EN</a>
+        <a class="gh-link" href="https://github.com/yinheli" target="_blank" rel="noopener"><svg class="nav-ico ico-gh" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+
+<div class="post-wrap with-toc">
+  
+  <nav class="toc-side" aria-label="目录">
+    <p class="toc-title">目录</p>
+    <ol>
+      
+      <li>
+        <a href="#shamir-s-secret-sharing-sss">Shamir&#39;s secret sharing (SSS)</a>
+        
+      </li>
+      
+      <li>
+        <a href="#threshold-signature-schemes-tss">Threshold Signature Schemes (TSS)</a>
+        
+      </li>
+      
+      <li>
+        <a href="#multi-party-computation-mpc">Multi-Party Computation (MPC)</a>
+        
+      </li>
+      
+      <li>
+        <a href="#multi-signature-multisig">Multi-Signature (Multisig)</a>
+        
+      </li>
+      
+      <li>
+        <a href="#verifiable-secret-sharing-vss">Verifiable Secret Sharing (VSS)</a>
+        
+      </li>
+      
+      <li>
+        <a href="#reference">Reference</a>
+        
+      </li>
+      
+    </ol>
+  </nav>
+  
+  <article class="prose">
+    <h1>web3 几个安全相关名词</h1>
+    <div class="meta">
+      <span>2024-06-19</span>
+      <span>3 min</span>
+      <span class="meta-tags"><a href="https://yinheli.com/tags/web3/">#web3</a><a href="https://yinheli.com/tags/security/">#security</a></span>
+    </div>
+    
+    <details class="toc-mobile">
+      <summary>目录</summary>
+      <ol>
+        
+        <li>
+          <a href="#shamir-s-secret-sharing-sss">Shamir&#39;s secret sharing (SSS)</a>
+          
+        </li>
+        
+        <li>
+          <a href="#threshold-signature-schemes-tss">Threshold Signature Schemes (TSS)</a>
+          
+        </li>
+        
+        <li>
+          <a href="#multi-party-computation-mpc">Multi-Party Computation (MPC)</a>
+          
+        </li>
+        
+        <li>
+          <a href="#multi-signature-multisig">Multi-Signature (Multisig)</a>
+          
+        </li>
+        
+        <li>
+          <a href="#verifiable-secret-sharing-vss">Verifiable Secret Sharing (VSS)</a>
+          
+        </li>
+        
+        <li>
+          <a href="#reference">Reference</a>
+          
+        </li>
+        
+      </ol>
+    </details>
+    
+    <h1 id="shamir-s-secret-sharing-sss">Shamir's secret sharing (SSS)</h1>
+<p>是一种基于多项式插值的秘密共享方案。它将秘密信息分割成多个部分，每个部分称为“秘密份额”。只有收集到足够数量的秘密份额，才能使用多项式插值方法还原原始秘密。</p>
+<p><strong>主要特点:</strong></p>
+<ul>
+<li><strong>阈值方案:</strong> 需要达到一定的阈值数量（k）的秘密份额才能恢复秘密。</li>
+<li><strong>灵活:</strong> 可以根据需要调整阈值数量，以控制恢复秘密的难易程度。</li>
+<li><strong>安全:</strong> 即使部分秘密份额丢失或泄露，也不会影响秘密的安全性。</li>
+</ul>
+<p><strong>区别:</strong></p>
+<ul>
+<li>SSS 主要用于秘密信息的共享和恢复，重点在于保护秘密本身。</li>
+<li>SSS 不涉及签名或验证的功能。</li>
+</ul>
+<h1 id="threshold-signature-schemes-tss">Threshold Signature Schemes (TSS)</h1>
+<p> 是一种分布式签名方案，它将签名权力分散到多个参与者中，需要满足一定的阈值条件才能生成有效的签名。</p>
+<p><strong>主要特点:</strong></p>
+<ul>
+<li><strong>分布式签名:</strong> 签名权力分散在多个参与者中，而不是集中在单个实体。</li>
+<li><strong>阈值要求:</strong> 需要达到一定的阈值数量的参与者才能生成有效的签名。</li>
+<li><strong>安全:</strong> 防止单个参与者控制签名权力，提高了签名方案的安全性。</li>
+</ul>
+<p><strong>区别:</strong></p>
+<ul>
+<li>TSS 主要用于生成和验证签名，而不是秘密共享。</li>
+<li>TSS 的重点在于控制签名权力，而不是保护秘密本身。</li>
+</ul>
+<h1 id="multi-party-computation-mpc">Multi-Party Computation (MPC)</h1>
+<p>是一种允许多个参与者合作进行计算，而无需向彼此公开其私有输入信息的协议。</p>
+<p><strong>主要特点:</strong></p>
+<ul>
+<li><strong>隐私保护:</strong> 参与者可以进行联合计算，同时保护其私有输入信息的隐私。</li>
+<li><strong>安全:</strong> 即使一些参与者恶意行为，也不会影响计算结果的正确性。</li>
+<li><strong>广泛应用:</strong> 应用于多个领域，包括加密货币、隐私保护计算、安全多方计算等。</li>
+</ul>
+<p><strong>区别:</strong></p>
+<ul>
+<li>MPC 的重点在于进行安全的联合计算，而不是秘密共享或签名。</li>
+<li>MPC 适用于各种类型的计算，而不仅仅是秘密共享或签名。</li>
+</ul>
+<h1 id="multi-signature-multisig">Multi-Signature (Multisig)</h1>
+<p>是一种需要多个签名才能完成交易的机制。它通常用于提高交易安全性，防止单个签名者的恶意行为。</p>
+<p><strong>主要特点:</strong></p>
+<ul>
+<li><strong>多重签名要求:</strong> 需要多个签名者签署才能完成交易。</li>
+<li><strong>安全:</strong> 提高了交易安全性，防止单个签名者控制交易。</li>
+<li><strong>应用:</strong> 常用于加密货币交易、数字资产管理等领域。</li>
+</ul>
+<p><strong>区别:</strong></p>
+<ul>
+<li>Multisig 主要用于控制交易执行，而不是秘密共享或签名。</li>
+<li>Multisig 的重点在于防止单个参与者控制交易，而不是保护秘密本身。</li>
+</ul>
+<h1 id="verifiable-secret-sharing-vss">Verifiable Secret Sharing (VSS)</h1>
+<p>是一种结合了秘密共享和可验证性特性的方案。它允许参与者验证他们收到的秘密份额是否正确，并确保秘密不会被恶意参与者篡改。</p>
+<p><strong>主要特点:</strong></p>
+<ul>
+<li><strong>可验证性:</strong> 参与者可以验证他们收到的秘密份额是否正确。</li>
+<li><strong>容错性:</strong> 即使部分参与者恶意行为，仍然可以恢复原始秘密。</li>
+<li><strong>应用:</strong> 常用于安全多方计算、分布式共识等领域。</li>
+</ul>
+<p><strong>区别:</strong></p>
+<ul>
+<li>VSS 既包含秘密共享功能，也包含可验证性功能，两者相结合。</li>
+<li>VSS 主要用于提高秘密共享方案的安全性，防止恶意行为。</li>
+</ul>
+<h1 id="reference">Reference</h1>
+<ul>
+<li>https://en.wikipedia.org/wiki/Shamir%27s_secret_sharing</li>
+<li>https://cryptonews.net/news/other/29241788/</li>
+<li>https://en.wikipedia.org/wiki/Threshold_cryptosystem</li>
+</ul>
+
+    
+    <nav class="post-nav">
+      <a href="https://yinheli.com/blog/2024/trap/"><span class="lbl">← 较新一篇</span><span class="ttl">shell 脚本中的 `trap` 命令</span></a>
+      <a class="right" href="https://yinheli.com/blog/2024/ucloud-cdn-log-parser/"><span class="lbl">较早一篇 →</span><span class="ttl">ucloud CDN 日志解析</span></a>
+    </nav>
+    
+    <div class="more" style="margin-top:50px">
+      <a class="more-link" href="https://yinheli.com/blog/">← 返回手记</a>
+    </div>
+  </article>
+  
+  
+  
+    
+      
+    
+  
+  <section class="comments" aria-labelledby="comments-title">
+    <div class="comments-head">
+      <h2 id="comments-title">评论</h2>
+      <p>评论托管在 GitHub Discussions，用 GitHub 账号登录后即可发言。</p>
+    </div>
+    <div class="giscus"></div>
+    <script src="https://giscus.app/client.js"
+      data-repo="yinheli/yinheli.github.com"
+      data-repo-id="MDEwOlJlcG9zaXRvcnkzMTUzMzI5OQ=="
+      data-category="General"
+      data-category-id="DIC_kwDOAeEo884CUUss"
+      data-mapping="pathname"
+      data-strict="0"
+      data-reactions-enabled="1"
+      data-emit-metadata="0"
+      data-input-position="top"
+      data-theme="https://yinheli.com/giscus-paper.css"
+      data-lang="zh-CN"
+      data-loading="lazy"
+      crossorigin="anonymous"
+      async>
+    </script>
+  </section>
+  
+</div>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="f-name">码农 Henry</p>
+      <p class="f-line">开源产品、商业交付、写给自己的手记。</p>
+    </div>
+    <div>
+      <p class="f-note">半成品也算作品，贴出来才知道缺哪块。</p>
+      <p class="f-fine">© 2026 · MADE WITH ZOLA · 手工打磨</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://yinheli.com/js/workbench.js?h=fd94560e877d7837cc9b" defer></script>
+</body>
+</html>

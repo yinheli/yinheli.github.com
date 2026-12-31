@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f4ee">
+  <script>
+    document.documentElement.classList.add('js');
+    window.addEventListener('load',function(){if(!window.__workbenchReady)document.documentElement.classList.remove('js')},{once:true});
+  </script>
+  <title>postgresql 大版本升级 · 码农 Henry</title>
+  <meta name="description" content="敲代码，做产品，想些有的没的。">
+  <meta property="og:title" content="码农 Henry">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yinheli.com/blog/2023/postgresql-upgrade/">
+  <meta property="og:site_name" content="码农 Henry">
+  <meta property="og:image" content="https://yinheli.com/img/avatar.jpg">
+  <link rel="icon" type="image/png" href="https://yinheli.com/img/fav.png">
+  <link rel="apple-touch-icon" href="https://yinheli.com/img/fav.png">
+  <link rel="alternate" type="application/atom+xml" href="https://yinheli.com/atom.xml">
+  <link rel="stylesheet" href="https://yinheli.com/workbench.css?h=d3efe159deef85c6dd89">
+  
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+
+
+
+
+
+
+
+
+
+
+<header class="topnav">
+  <div class="wrap navrow">
+    <a class="logo" href="/"><img class="avatar" src="https://yinheli.com/img/avatar.jpg" alt="" width="36" height="36">码农 Henry</a>
+    <div class="navright">
+      <nav>
+        <a href="https://yinheli.com/portfolio/"><svg class="nav-ico ico-grid" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.2" y="2.2" width="4.8" height="4.8" rx="1.4"/><rect x="9" y="2.2" width="4.8" height="4.8" rx="1.4"/><rect x="2.2" y="9" width="4.8" height="4.8" rx="1.4"/><rect x="9" y="9" width="4.8" height="4.8" rx="1.4"/></svg>作品集</a>
+        <a href="https://yinheli.com/blog/" class="here"><svg class="nav-ico ico-pen" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13l.6-2.8L10.8 3a1.4 1.4 0 0 1 2 0l.2.2a1.4 1.4 0 0 1 0 2L5.8 12.4 3 13z"/><path d="M9.8 4l2.2 2.2"/></svg>手记</a>
+        <a href="https://yinheli.com/about/"><svg class="nav-ico ico-user" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.2" r="2.6"/><path d="M2.8 13.6c.6-2.4 2.7-3.8 5.2-3.8s4.6 1.4 5.2 3.8"/></svg>关于</a>
+      </nav>
+      <div class="nav-meta">
+        <a class="lang-link" href="/en/"><svg class="nav-ico ico-globe" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M1.8 8h12.4M8 1.8c1.8 1.7 2.8 3.9 2.8 6.2s-1 4.5-2.8 6.2M8 1.8C6.2 3.5 5.2 5.7 5.2 8s1 4.5 2.8 6.2"/></svg>EN</a>
+        <a class="gh-link" href="https://github.com/yinheli" target="_blank" rel="noopener"><svg class="nav-ico ico-gh" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+
+<div class="post-wrap">
+  
+  <article class="prose">
+    <h1>postgresql 大版本升级</h1>
+    <div class="meta">
+      <span>2023-12-22</span>
+      <span>1 min</span>
+      <span class="meta-tags"><a href="https://yinheli.com/tags/db/">#db</a><a href="https://yinheli.com/tags/postgresql/">#postgresql</a><a href="https://yinheli.com/tags/upgrade/">#upgrade</a></span>
+    </div>
+    
+    <p>gitea 的 helm 升级连带升级了 postgresql , postgresql 的大版本升级比较麻烦，这里记录下。</p>
+<ul>
+<li>首先把老的版本数据文件夹备份</li>
+<li>老的 bin 文件夹备份</li>
+<li>然后通过 <code>pg_upgrade</code> 来升级</li>
+<li>拷贝一个老的或者新的 pod 的 yaml 配置，并且设置为 root 用户启动，command 改为 <code>tail -f /dev/null</code></li>
+</ul>
+<p>以上都做完，可以停掉老的服务，用以上备份的 k8s  pod yaml 改为新版本镜像，挂载老的数据盘，启动一个实例</p>
+<pre class="giallo" style="color: #24292E; background-color: #FFFFFF;" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: #6A737D;"># 创建 postgres 用户</span></span>
+<span class="giallo-l"><span style="color: #6F42C1;">adduser</span><span style="color: #005CC5;"> --uid 1001</span><span style="color: #032F62;"> postgres</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #6A737D;"># 老版本bin /bitnami/postgresql/oldbin</span></span>
+<span class="giallo-l"><span style="color: #6A737D;"># 老版本data /bitnami/postgresql/olddata</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #6F42C1;">mkdir</span><span style="color: #032F62;"> /bitnami/postgresql/data</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #6F42C1;">su</span><span style="color: #032F62;"> postgres</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #6A737D;"># 初始化</span></span>
+<span class="giallo-l"><span style="color: #6F42C1;">initdb</span><span style="color: #005CC5;"> -E</span><span style="color: #032F62;"> UTF8</span><span style="color: #005CC5;"> -U</span><span style="color: #032F62;"> postgres</span><span style="color: #005CC5;"> -D</span><span style="color: #032F62;"> /bitnami/postgresql/data</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #6A737D;"># 升级</span></span>
+<span class="giallo-l"><span style="color: #6F42C1;">pg_upgrade</span><span style="color: #005CC5;"> -b</span><span style="color: #032F62;"> /bitnami/postgresql/oldbin</span><span style="color: #005CC5;"> -B</span><span style="color: #032F62;"> /opt/bitnami/postgresql/bin</span><span style="color: #005CC5;"> -d</span><span style="color: #032F62;"> /bitnami/postgresql/olddata</span><span style="color: #005CC5;"> -D</span><span style="color: #032F62;"> /bitnami/postgresql/data</span></span></code></pre>
+<p>如果此前的老版本没有正常退出，报错</p>
+<pre class="giallo" style="color: #24292E; background-color: #FFFFFF;" ><code data-lang="plain"><span class="giallo-l"><span>The source cluster was not shut down cleanly</span></span></code></pre>
+<p>可以用老的 bin 重新启动关闭一下，确保它是正常的退出，然后在尝试执行上面的升级操作</p>
+<pre class="giallo" style="color: #24292E; background-color: #FFFFFF;" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: #6F42C1;">/bitnami/postgresql/oldbin/pg_ctl</span><span style="color: #032F62;"> start</span><span style="color: #005CC5;"> -w -D</span><span style="color: #032F62;"> /bitnami/postgresql/olddata</span></span>
+<span class="giallo-l"><span style="color: #6F42C1;">/bitnami/postgresql/oldbin/pg_ctl</span><span style="color: #032F62;"> stop</span><span style="color: #005CC5;"> -s -m</span><span style="color: #032F62;"> fast</span><span style="color: #005CC5;"> -D</span><span style="color: #032F62;"> /bitnami/postgresql/olddata</span></span></code></pre><h2 id="can-kao-zi-liao">参考资料</h2>
+<ul>
+<li>https://github.com/bitnami/charts/issues/8025</li>
+</ul>
+
+    
+    <nav class="post-nav">
+      <a href="https://yinheli.com/blog/2024/transcode-with-spot/"><span class="lbl">← 较新一篇</span><span class="ttl">用抢占式节点做视频转码</span></a>
+      <a class="right" href="https://yinheli.com/blog/2023/loki-local/"><span class="lbl">较早一篇 →</span><span class="ttl">本地运行 loki 查询</span></a>
+    </nav>
+    
+    <div class="more" style="margin-top:50px">
+      <a class="more-link" href="https://yinheli.com/blog/">← 返回手记</a>
+    </div>
+  </article>
+  
+  
+  
+    
+      
+    
+  
+  <section class="comments" aria-labelledby="comments-title">
+    <div class="comments-head">
+      <h2 id="comments-title">评论</h2>
+      <p>评论托管在 GitHub Discussions，用 GitHub 账号登录后即可发言。</p>
+    </div>
+    <div class="giscus"></div>
+    <script src="https://giscus.app/client.js"
+      data-repo="yinheli/yinheli.github.com"
+      data-repo-id="MDEwOlJlcG9zaXRvcnkzMTUzMzI5OQ=="
+      data-category="General"
+      data-category-id="DIC_kwDOAeEo884CUUss"
+      data-mapping="pathname"
+      data-strict="0"
+      data-reactions-enabled="1"
+      data-emit-metadata="0"
+      data-input-position="top"
+      data-theme="https://yinheli.com/giscus-paper.css"
+      data-lang="zh-CN"
+      data-loading="lazy"
+      crossorigin="anonymous"
+      async>
+    </script>
+  </section>
+  
+</div>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="f-name">码农 Henry</p>
+      <p class="f-line">开源产品、商业交付、写给自己的手记。</p>
+    </div>
+    <div>
+      <p class="f-note">半成品也算作品，贴出来才知道缺哪块。</p>
+      <p class="f-fine">© 2026 · MADE WITH ZOLA · 手工打磨</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://yinheli.com/js/workbench.js?h=fd94560e877d7837cc9b" defer></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" fill="none">
+  <defs>
+    <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#26241f" opacity=".07"/>
+    </pattern>
+    <marker id="arr-cu" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5 6 4 1 6.5" stroke="#9c5434" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect width="480" height="300" fill="url(#dots)"/>
+
+  <!-- YAML card -->
+  <g>
+    <rect x="26" y="50" width="160" height="198" rx="9" fill="#fbfaf6" stroke="#5c564a" stroke-opacity=".26" stroke-width="1.3"/>
+    <path d="M40 50h132a9 9 0 0 1 9 9v17H40z" fill="#efebe1" opacity=".7"/>
+    <text x="42" y="69" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#6f685a">config.yml</text>
+    <circle cx="166" cy="65" r="3" fill="#9c5434"/>
+    <path d="M40 78h132" stroke="#26241f" stroke-opacity=".1"/>
+
+    <g font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10.5">
+      <text x="42" y="104" fill="#26241f">nodes:</text>
+      <text x="42" y="128" fill="#26241f">  - name: <tspan fill="#9c5434">hk</tspan></text>
+      <text x="42" y="150" fill="#6f685a">    listen: 51820</text>
+      <text x="42" y="172" fill="#26241f">  - name: home</text>
+      <text x="42" y="194" fill="#6f685a">    peer: hk</text>
+      <text x="42" y="216" fill="#26241f">  - name: laptop</text>
+      <text x="42" y="238" fill="#6f685a">    peer: hk</text>
+    </g>
+  </g>
+
+  <!-- arrow -->
+  <path d="M190 150h38" stroke="#9c5434" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5" marker-end="url(#arr-cu)"/>
+  <text x="196" y="140" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="9" fill="#6f685a">wgx</text>
+
+  <!-- mesh -->
+  <g>
+    <!-- links -->
+    <g stroke="#5c564a" stroke-opacity=".45" stroke-width="1.2">
+      <path d="M330 96 262 178"/>
+      <path d="M330 96 406 164"/>
+      <path d="M330 96 344 218"/>
+      <path d="M262 178 406 164"/>
+      <path d="M262 178 344 218"/>
+      <path d="M406 164 344 218"/>
+    </g>
+    <path d="M330 96 406 164" stroke="#9c5434" stroke-width="1.6" stroke-linecap="round"/>
+
+    <!-- nodes -->
+    <circle cx="330" cy="96" r="13" fill="#9c5434"/>
+    <circle cx="330" cy="96" r="4" fill="#fbfaf6"/>
+    <text x="352" y="100" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="11" fill="#26241f">hk</text>
+
+    <circle cx="262" cy="178" r="9" fill="#fbfaf6" stroke="#5c564a" stroke-opacity=".5" stroke-width="1.4"/>
+    <circle cx="262" cy="178" r="2.6" fill="#9c5434"/>
+    <text x="262" y="204" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#26241f">home</text>
+
+    <circle cx="406" cy="164" r="9" fill="#fbfaf6" stroke="#5c564a" stroke-opacity=".5" stroke-width="1.4"/>
+    <circle cx="406" cy="164" r="2.6" fill="#5c564a" fill-opacity=".6"/>
+    <text x="406" y="190" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#26241f">laptop</text>
+
+    <circle cx="344" cy="218" r="9" fill="#fbfaf6" stroke="#5c564a" stroke-opacity=".5" stroke-width="1.4"/>
+    <circle cx="344" cy="218" r="2.6" fill="#5c564a" fill-opacity=".6"/>
+    <text x="344" y="244" text-anchor="middle" font-family="'SF Mono', Menlo, Consolas, monospace" font-size="10" fill="#26241f">phone</text>
+  </g>
+
+</svg>

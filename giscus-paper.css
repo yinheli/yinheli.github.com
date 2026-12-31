@@ -1,0 +1,128 @@
+/*!
+ * giscus 纸面主题 — 对齐 workbench 的暖纸 / 墨色 / 铜橙配色
+ *
+ * 变量清单基于 giscus 内置 light 主题（MIT License，
+ * Copyright (c) 2018 GitHub Inc. / https://github.com/primer/primitives），
+ * 只改颜色、字体和画布背景；如 giscus 上游新增变量，对照
+ * https://giscus.app/themes/light.css 补齐即可。
+ */
+
+html,
+body {
+  background: transparent;
+}
+
+/* 主题 CSS 在 giscus 应用 CSS 之前加载，字体覆盖要放在 main 上
+   （giscus 的 base.css 会在 html 上重设 font-family 变量） */
+main {
+  --font-family-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
+    "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-family-default: var(--font-family-sans);
+  --font-family-monospace: "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  font-family: var(--font-family-sans);
+
+  /* 语法高亮（评论区 Markdown 代码块） */
+  --color-prettylights-syntax-comment: #6f685a;
+  --color-prettylights-syntax-constant: #8a492d;
+  --color-prettylights-syntax-entity: #7a4a7a;
+  --color-prettylights-syntax-storage-modifier-import: #26241f;
+  --color-prettylights-syntax-entity-tag: #4f7a4a;
+  --color-prettylights-syntax-keyword: #9c5434;
+  --color-prettylights-syntax-string: #4f5d75;
+  --color-prettylights-syntax-variable: #8a5a2d;
+  --color-prettylights-syntax-brackethighlighter-unmatched: #b3402f;
+  --color-prettylights-syntax-invalid-illegal-text: #f6f4ee;
+  --color-prettylights-syntax-invalid-illegal-bg: #b3402f;
+  --color-prettylights-syntax-carriage-return-text: #f6f4ee;
+  --color-prettylights-syntax-carriage-return-bg: #b3402f;
+  --color-prettylights-syntax-string-regexp: #4f7a4a;
+  --color-prettylights-syntax-markup-list: #8a5a2d;
+  --color-prettylights-syntax-markup-heading: #9c5434;
+  --color-prettylights-syntax-markup-italic: #26241f;
+  --color-prettylights-syntax-markup-bold: #26241f;
+  --color-prettylights-syntax-markup-deleted-text: #b3402f;
+  --color-prettylights-syntax-markup-deleted-bg: #f6e2dd;
+  --color-prettylights-syntax-markup-inserted-text: #4f7a4a;
+  --color-prettylights-syntax-markup-inserted-bg: #e6eee1;
+  --color-prettylights-syntax-markup-changed-text: #8a5a2d;
+  --color-prettylights-syntax-markup-changed-bg: #f5e8d5;
+  --color-prettylights-syntax-markup-ignored-text: #efebe1;
+  --color-prettylights-syntax-markup-ignored-bg: #8a5a2d;
+  --color-prettylights-syntax-meta-diff-range: #7a4a7a;
+  --color-prettylights-syntax-brackethighlighter-angle: #5c564a;
+  --color-prettylights-syntax-sublimelinter-gutter-mark: #6f685a;
+  --color-prettylights-syntax-constant-other-reference-link: #4f5d75;
+
+  /* 按钮 */
+  --color-btn-text: #26241f;
+  --color-btn-bg: #f6f4ee;
+  --color-btn-border: rgba(38, 36, 31, 0.18);
+  --color-btn-shadow: 0 1px 0 rgba(38, 36, 31, 0.04);
+  --color-btn-inset-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  --color-btn-hover-bg: #efebe1;
+  --color-btn-hover-border: rgba(38, 36, 31, 0.28);
+  --color-btn-active-bg: #e8e3d7;
+  --color-btn-active-border: rgba(38, 36, 31, 0.28);
+  --color-btn-selected-bg: #efebe1;
+
+  --color-btn-primary-text: #fbfaf6;
+  --color-btn-primary-bg: #9c5434;
+  --color-btn-primary-border: rgba(38, 36, 31, 0.12);
+  --color-btn-primary-shadow: 0 1px 0 rgba(38, 36, 31, 0.08);
+  --color-btn-primary-inset-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --color-btn-primary-hover-bg: #8a492d;
+  --color-btn-primary-hover-border: rgba(38, 36, 31, 0.12);
+  --color-btn-primary-selected-bg: #7c4027;
+  --color-btn-primary-selected-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.12);
+  --color-btn-primary-disabled-text: rgba(251, 250, 246, 0.7);
+  --color-btn-primary-disabled-bg: rgba(156, 84, 52, 0.45);
+  --color-btn-primary-disabled-border: rgba(38, 36, 31, 0.08);
+
+  --color-action-list-item-default-hover-bg: rgba(38, 36, 31, 0.06);
+  --color-segmented-control-bg: #efebe1;
+  --color-segmented-control-button-bg: #fbfaf6;
+  --color-segmented-control-button-selected-border: rgba(38, 36, 31, 0.22);
+
+  /* 文字与画布 */
+  --color-fg-default: #26241f;
+  --color-fg-muted: #5c564a;
+  --color-fg-subtle: #6f685a;
+  --color-canvas-default: #fbfaf6;
+  --color-canvas-overlay: #fbfaf6;
+  --color-canvas-inset: #f6f4ee;
+  --color-canvas-subtle: #efebe1;
+  --color-border-default: rgba(38, 36, 31, 0.16);
+  --color-border-muted: rgba(38, 36, 31, 0.09);
+  --color-neutral-muted: rgba(38, 36, 31, 0.07);
+
+  /* 强调色：站点铜橙 */
+  --color-accent-fg: #9c5434;
+  --color-accent-emphasis: #9c5434;
+  --color-accent-muted: rgba(156, 84, 52, 0.4);
+  --color-accent-subtle: rgba(156, 84, 52, 0.1);
+
+  /* 状态色 */
+  --color-success-fg: #4f7a4a;
+  --color-attention-fg: #9a6700;
+  --color-attention-muted: rgba(212, 167, 44, 0.4);
+  --color-attention-subtle: #f7ecd2;
+  --color-danger-fg: #b3402f;
+  --color-danger-muted: rgba(217, 130, 116, 0.4);
+  --color-danger-subtle: #f6e2dd;
+
+  --color-primer-shadow-inset: inset 0 1px 0 rgba(38, 36, 31, 0.06);
+  --color-scale-gray-1: #efebe1;
+  --color-scale-blue-1: rgba(156, 84, 52, 0.18);
+
+  /* 表情回应 */
+  --color-social-reaction-bg-hover: var(--color-scale-gray-1);
+  --color-social-reaction-bg-reacted-hover: var(--color-scale-blue-1);
+}
+
+main .pagination-loader-container {
+  background-image: url(https://github.com/images/modules/pulls/progressive-disclosure-line.svg);
+}
+
+main .gsc-loading-image {
+  background-image: url(https://github.githubassets.com/images/mona-loading-default.gif);
+}

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f4ee">
+  <script>
+    document.documentElement.classList.add('js');
+    window.addEventListener('load',function(){if(!window.__workbenchReady)document.documentElement.classList.remove('js')},{once:true});
+  </script>
+  <title>shell 脚本中的 `trap` 命令 · 码农 Henry</title>
+  <meta name="description" content="敲代码，做产品，想些有的没的。">
+  <meta property="og:title" content="码农 Henry">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yinheli.com/blog/2024/trap/">
+  <meta property="og:site_name" content="码农 Henry">
+  <meta property="og:image" content="https://yinheli.com/img/avatar.jpg">
+  <link rel="icon" type="image/png" href="https://yinheli.com/img/fav.png">
+  <link rel="apple-touch-icon" href="https://yinheli.com/img/fav.png">
+  <link rel="alternate" type="application/atom+xml" href="https://yinheli.com/atom.xml">
+  <link rel="stylesheet" href="https://yinheli.com/workbench.css?h=d3efe159deef85c6dd89">
+  
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+
+
+
+
+
+
+
+
+
+
+<header class="topnav">
+  <div class="wrap navrow">
+    <a class="logo" href="/"><img class="avatar" src="https://yinheli.com/img/avatar.jpg" alt="" width="36" height="36">码农 Henry</a>
+    <div class="navright">
+      <nav>
+        <a href="https://yinheli.com/portfolio/"><svg class="nav-ico ico-grid" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.2" y="2.2" width="4.8" height="4.8" rx="1.4"/><rect x="9" y="2.2" width="4.8" height="4.8" rx="1.4"/><rect x="2.2" y="9" width="4.8" height="4.8" rx="1.4"/><rect x="9" y="9" width="4.8" height="4.8" rx="1.4"/></svg>作品集</a>
+        <a href="https://yinheli.com/blog/" class="here"><svg class="nav-ico ico-pen" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13l.6-2.8L10.8 3a1.4 1.4 0 0 1 2 0l.2.2a1.4 1.4 0 0 1 0 2L5.8 12.4 3 13z"/><path d="M9.8 4l2.2 2.2"/></svg>手记</a>
+        <a href="https://yinheli.com/about/"><svg class="nav-ico ico-user" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.2" r="2.6"/><path d="M2.8 13.6c.6-2.4 2.7-3.8 5.2-3.8s4.6 1.4 5.2 3.8"/></svg>关于</a>
+      </nav>
+      <div class="nav-meta">
+        <a class="lang-link" href="/en/"><svg class="nav-ico ico-globe" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M1.8 8h12.4M8 1.8c1.8 1.7 2.8 3.9 2.8 6.2s-1 4.5-2.8 6.2M8 1.8C6.2 3.5 5.2 5.7 5.2 8s1 4.5 2.8 6.2"/></svg>EN</a>
+        <a class="gh-link" href="https://github.com/yinheli" target="_blank" rel="noopener"><svg class="nav-ico ico-gh" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+
+<div class="post-wrap with-toc">
+  
+  <nav class="toc-side" aria-label="目录">
+    <p class="toc-title">目录</p>
+    <ol>
+      
+      <li>
+        <a href="#1-shen-me-shi-trap">1. 什么是 trap？</a>
+        
+      </li>
+      
+      <li>
+        <a href="#2-chang-jian-xin-hao-yu-zuo-yong">2. 常见信号与作用</a>
+        
+      </li>
+      
+      <li>
+        <a href="#3-ji-ben-yong-fa">3. 基本用法</a>
+        
+        <ol>
+          <li><a href="#shi-li-1-qing-li-lin-shi-wen-jian">示例 1：清理临时文件</a></li><li><a href="#shi-li-2-bu-huo-yong-hu-zhong-duan-xin-hao-sigint">示例 2：捕获用户中断信号 (SIGINT)</a></li><li><a href="#shi-li-3-cuo-wu-chu-li-err-xin-hao">示例 3：错误处理 (ERR 信号)</a></li>
+        </ol>
+        
+      </li>
+      
+      <li>
+        <a href="#4-gao-ji-yong-fa">4. 高级用法</a>
+        
+        <ol>
+          <li><a href="#bu-huo-duo-ge-xin-hao">捕获多个信号</a></li><li><a href="#hu-lue-mou-xie-xin-hao">忽略某些信号</a></li><li><a href="#diao-shi-jiao-ben-liu-debug-xin-hao">调试脚本流（DEBUG 信号）</a></li><li><a href="#bu-huo-han-shu-de-fan-hui-zhuang-tai-return-xin-hao">捕获函数的返回状态（RETURN 信号）</a></li>
+        </ol>
+        
+      </li>
+      
+      <li>
+        <a href="#5-qian-zai-wen-ti-yu-zhu-yi-shi-xiang">5. 潜在问题与注意事项</a>
+        
+      </li>
+      
+      <li>
+        <a href="#6-zong-jie">6. 总结</a>
+        
+      </li>
+      
+    </ol>
+  </nav>
+  
+  <article class="prose">
+    <h1>shell 脚本中的 `trap` 命令</h1>
+    <div class="meta">
+      <span>2024-12-02</span>
+      <span>4 min</span>
+      <span class="meta-tags"><a href="https://yinheli.com/tags/shell/">#shell</a><a href="https://yinheli.com/tags/trap/">#trap</a></span>
+    </div>
+    
+    <details class="toc-mobile">
+      <summary>目录</summary>
+      <ol>
+        
+        <li>
+          <a href="#1-shen-me-shi-trap">1. 什么是 trap？</a>
+          
+        </li>
+        
+        <li>
+          <a href="#2-chang-jian-xin-hao-yu-zuo-yong">2. 常见信号与作用</a>
+          
+        </li>
+        
+        <li>
+          <a href="#3-ji-ben-yong-fa">3. 基本用法</a>
+          
+          <ol>
+            <li><a href="#shi-li-1-qing-li-lin-shi-wen-jian">示例 1：清理临时文件</a></li><li><a href="#shi-li-2-bu-huo-yong-hu-zhong-duan-xin-hao-sigint">示例 2：捕获用户中断信号 (SIGINT)</a></li><li><a href="#shi-li-3-cuo-wu-chu-li-err-xin-hao">示例 3：错误处理 (ERR 信号)</a></li>
+          </ol>
+          
+        </li>
+        
+        <li>
+          <a href="#4-gao-ji-yong-fa">4. 高级用法</a>
+          
+          <ol>
+            <li><a href="#bu-huo-duo-ge-xin-hao">捕获多个信号</a></li><li><a href="#hu-lue-mou-xie-xin-hao">忽略某些信号</a></li><li><a href="#diao-shi-jiao-ben-liu-debug-xin-hao">调试脚本流（DEBUG 信号）</a></li><li><a href="#bu-huo-han-shu-de-fan-hui-zhuang-tai-return-xin-hao">捕获函数的返回状态（RETURN 信号）</a></li>
+          </ol>
+          
+        </li>
+        
+        <li>
+          <a href="#5-qian-zai-wen-ti-yu-zhu-yi-shi-xiang">5. 潜在问题与注意事项</a>
+          
+        </li>
+        
+        <li>
+          <a href="#6-zong-jie">6. 总结</a>
+          
+        </li>
+        
+      </ol>
+    </details>
+    
+    <p>shell 脚本中有类似编程里的 defer, finally, register_shutdown_function 处理效果吗？有的，就是 <code>trap</code> 命令。</p>
+<h2 id="1-shen-me-shi-trap">1. 什么是 <code>trap</code>？</h2>
+<p><code>trap</code> 是 Shell 提供的一个内置命令，用于捕获 UNIX 信号（Signals）或者特殊的运行时事件，并在触发时执行特定命令。它的基本用法如下：</p>
+<pre class="giallo" style="color: #24292E; background-color: #FFFFFF;" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: #005CC5;">trap</span><span style="color: #032F62;"> &#39;commands&#39; signals</span></span></code></pre>
+<ul>
+<li><strong><code>commands</code></strong>：在捕获指定信号或事件时执行的一段命令。</li>
+<li><strong><code>signals</code></strong>：触发 <code>commands</code> 执行的信号列表，可以是信号名称（如 <code>EXIT</code> 或 <code>INT</code>）或信号编号（如 <code>15</code> 或 <code>2</code>）。</li>
+</ul>
+<p>通过 <code>trap</code> 命令，我们可以在脚本运行的期间甚至退出时，优雅地完成清理、日志记录以及错误处理等任务。</p>
+<hr />
+<h2 id="2-chang-jian-xin-hao-yu-zuo-yong">2. 常见信号与作用</h2>
+<p>在 UNIX 系统中，信号是用于与进程通信的机制。下表列出了常见信号以及它们的作用：</p>
+<table><thead><tr><th>信号名称</th><th>信号编号</th><th>描述</th><th>触发方式</th></tr></thead><tbody>
+<tr><td><code>SIGHUP</code></td><td><code>1</code></td><td>挂起信号，通常在终端关闭时发送。</td><td>关闭 SSH 会话或者挂起终端</td></tr>
+<tr><td><code>SIGINT</code></td><td><code>2</code></td><td>中断信号，一般由用户按下 <code>Ctrl+C</code> 产生。</td><td>用户主动中断</td></tr>
+<tr><td><code>SIGQUIT</code></td><td><code>3</code></td><td>退出信号，通常由用户按下 <code>Ctrl+\</code> 产生，用于生成调试 core dump。</td><td>强制退出</td></tr>
+<tr><td><code>SIGTERM</code></td><td><code>15</code></td><td>终止信号，通常通过 <code>kill</code> 命令发送，表示希望优雅终止。</td><td>执行 <code>kill PID</code></td></tr>
+<tr><td><code>SIGKILL</code></td><td><code>9</code></td><td>强制终止信号，无法被捕获，是一个直接杀死进程的信号。</td><td>执行 <code>kill -9 PID</code></td></tr>
+<tr><td><code>SIGSTOP</code></td><td><code>19</code></td><td>暂停信号，无法被捕获或忽略，用于暂停进程。</td><td>暂停的快捷方式</td></tr>
+<tr><td><code>EXIT</code></td><td>-</td><td>在脚本退出时触发（无论正常还是错误）。</td><td>脚本执行完成或者使用 <code>exit</code> 语句</td></tr>
+</tbody></table>
+<blockquote>
+<p>你可以通过 <code>kill -l</code> 查看当前系统支持的完整信号列表。</p>
+</blockquote>
+<hr />
+<h2 id="3-ji-ben-yong-fa">3. 基本用法</h2>
+<h3 id="shi-li-1-qing-li-lin-shi-wen-jian">示例 1：清理临时文件</h3>
+<p>当脚本中需要执行一些中间操作时，可能会产生临时文件。如果用户中途中断脚本，这些临时文件可能会遗留在文件系统中。例如：</p>
+<pre class="giallo" style="color: #24292E; background-color: #FFFFFF;" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: #6A737D;">#!/bin/bash</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>temp_file</span><span style="color: #D73A49;">=</span><span style="color: #032F62;">&quot;/tmp/my_temp_file&quot;</span></span>
+<span class="giallo-l"><span style="color: #005CC5;">trap</span><span style="color: #032F62;"> &quot;rm -f </span><span>$temp_file</span><span style="color: #032F62;">; echo &#39;临时文件已清理&#39;&quot; EXIT</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #6A737D;"># 模拟创建临时文件并操作</span></span>
+<span class="giallo-l"><span style="color: #6F42C1;">touch</span><span> $temp_file</span></span>
+<span class="giallo-l"><span style="color: #005CC5;">echo</span><span style="color: #032F62;"> &quot;处理中...&quot;</span></span>
+<span class="giallo-l"><span style="color: #6F42C1;">sleep</span><span style="color: #005CC5;"> 5</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #6A737D;"># 脚本结束后，自动触发清理</span></span>
+<span class="giallo-l"><span style="color: #005CC5;">echo</span><span style="color: #032F62;"> &quot;执行完成。&quot;</span></span></code></pre>
+<p>运行后，无论脚本是成功执行还是中途退出（如被 <code>Ctrl+C</code> 中断），<code>trap</code> 都会捕获 <code>EXIT</code> 信号，执行清理命令 <code>rm -f $temp_file</code>。</p>
+<hr />
+<h3 id="shi-li-2-bu-huo-yong-hu-zhong-duan-xin-hao-sigint">示例 2：捕获用户中断信号 (<code>SIGINT</code>)</h3>
+<p>有时候我们希望让用户按下 <code>Ctrl+C</code> 时，脚本能优雅退出，而非直接中止。例如：</p>
+<pre class="giallo" style="color: #24292E; background-color: #FFFFFF;" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: #6A737D;">#!/bin/bash</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #005CC5;">trap</span><span style="color: #032F62;"> &quot;echo &#39;优雅退出中...&#39;; cleanup; exit&quot; SIGINT</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #6F42C1;">cleanup</span><span>() {</span></span>
+<span class="giallo-l"><span style="color: #005CC5;">    echo</span><span style="color: #032F62;"> &quot;正在清理资源...&quot;</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #005CC5;">echo</span><span style="color: #032F62;"> &quot;运行脚本，按 Ctrl+C 中断。&quot;</span></span>
+<span class="giallo-l"><span style="color: #D73A49;">while</span><span style="color: #005CC5;"> true</span><span>;</span><span style="color: #D73A49;"> do</span></span>
+<span class="giallo-l"><span style="color: #6F42C1;">    sleep</span><span style="color: #005CC5;"> 1</span></span>
+<span class="giallo-l"><span style="color: #D73A49;">done</span></span></code></pre>
+<p>在脚本中，用户按下 <code>Ctrl+C</code> 会发送 <code>SIGINT</code> 信号。通过 <code>trap</code>，可以拦截该信号并优雅退出，同时完成清理操作。</p>
+<hr />
+<h3 id="shi-li-3-cuo-wu-chu-li-err-xin-hao">示例 3：错误处理 (<code>ERR</code> 信号)</h3>
+<p>在 Shell 脚本中，如果某个命令失败，往往需要及时处理或终止脚本以避免影响后续操作。通过 <code>trap</code> 捕获 <code>ERR</code> 信号，可以实现全局错误处理：</p>
+<pre class="giallo" style="color: #24292E; background-color: #FFFFFF;" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: #6A737D;">#!/bin/bash</span></span>
+<span class="giallo-l"><span style="color: #005CC5;">set -e</span><span style="color: #6A737D;">  # 任何命令失败时立即退出</span></span>
+<span class="giallo-l"><span style="color: #005CC5;">trap</span><span style="color: #032F62;"> &quot;echo &#39;发生错误，终止脚本&#39;; cleanup; exit 1&quot; ERR</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #6F42C1;">cleanup</span><span>() {</span></span>
+<span class="giallo-l"><span style="color: #005CC5;">    echo</span><span style="color: #032F62;"> &quot;清理完成。&quot;</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #6A737D;"># 模拟正常命令</span></span>
+<span class="giallo-l"><span style="color: #005CC5;">echo</span><span style="color: #032F62;"> &quot;开始执行脚本...&quot;</span></span>
+<span class="giallo-l"><span style="color: #6F42C1;">ls</span><span style="color: #032F62;"> /nonexistent_folder</span><span style="color: #6A737D;">  # 强制触发错误</span></span>
+<span class="giallo-l"><span style="color: #005CC5;">echo</span><span style="color: #032F62;"> &quot;这条命令不会被执行。&quot;</span></span></code></pre>
+<p>当某条命令（如 <code>ls /nonexistent_folder</code>）出错时，会触发 <code>ERR</code> 信号，调用 <code>cleanup</code> 函数清理资源并退出脚本。</p>
+<hr />
+<h2 id="4-gao-ji-yong-fa">4. 高级用法</h2>
+<h3 id="bu-huo-duo-ge-xin-hao">捕获多个信号</h3>
+<p>你可以通过 <code>trap</code> 同时捕获多个信号，并为它们定义相同的行为：</p>
+<pre class="giallo" style="color: #24292E; background-color: #FFFFFF;" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: #005CC5;">trap</span><span style="color: #032F62;"> &quot;echo &#39;收到信号，正在优雅退出...&#39;; exit&quot; SIGINT SIGTERM</span></span></code></pre>
+<p>无论是按下 <code>Ctrl+C</code>（触发 <code>SIGINT</code>）还是通过 <code>kill</code> 命令（触发 <code>SIGTERM</code>），都会执行同样的命令。</p>
+<hr />
+<h3 id="hu-lue-mou-xie-xin-hao">忽略某些信号</h3>
+<p>如果希望某些信号不影响脚本运行，可以让 <code>trap</code> 执行空操作：</p>
+<pre class="giallo" style="color: #24292E; background-color: #FFFFFF;" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: #005CC5;">trap</span><span style="color: #032F62;"> &quot;&quot; SIGINT SIGTERM</span></span>
+<span class="giallo-l"><span style="color: #005CC5;">echo</span><span style="color: #032F62;"> &quot;信号被忽略，按 Ctrl+C 无法中断脚本。&quot;</span></span>
+<span class="giallo-l"><span style="color: #D73A49;">while</span><span style="color: #005CC5;"> true</span><span>;</span><span style="color: #D73A49;"> do</span></span>
+<span class="giallo-l"><span style="color: #6F42C1;">    sleep</span><span style="color: #005CC5;"> 1</span></span>
+<span class="giallo-l"><span style="color: #D73A49;">done</span></span></code></pre>
+<p>需要注意的是，部分信号（例如 <code>SIGKILL</code> 和 <code>SIGSTOP</code>）无法被忽略或捕获。</p>
+<hr />
+<h3 id="diao-shi-jiao-ben-liu-debug-xin-hao">调试脚本流（<code>DEBUG</code> 信号）</h3>
+<p><code>trap</code> 的 <code>DEBUG</code> 信号使你可以在脚本执行每条命令之前插入调试信息，非常适用于调试复杂脚本。</p>
+<pre class="giallo" style="color: #24292E; background-color: #FFFFFF;" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: #005CC5;">trap</span><span style="color: #032F62;"> &#39;echo &quot;正在执行命令：$BASH_COMMAND&quot;&#39; DEBUG</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #005CC5;">echo</span><span style="color: #032F62;"> &quot;执行第一步&quot;</span></span>
+<span class="giallo-l"><span style="color: #6F42C1;">ls</span><span style="color: #032F62;"> /nonexistent_file</span><span style="color: #6A737D;"> # 触发错误</span></span>
+<span class="giallo-l"><span style="color: #005CC5;">echo</span><span style="color: #032F62;"> &quot;执行下一步&quot;</span></span></code></pre>
+<p>当脚本运行时，每条命令（包括未定义的或出错的命令）都会在执行前打印到屏幕上，便于跟踪脚本行为。</p>
+<hr />
+<h3 id="bu-huo-han-shu-de-fan-hui-zhuang-tai-return-xin-hao">捕获函数的返回状态（<code>RETURN</code> 信号）</h3>
+<p>当 Shell 函数返回时，可以通过捕获 <code>RETURN</code> 信号执行额外逻辑，例如记录函数的返回值或完成特定清理操作。</p>
+<pre class="giallo" style="color: #24292E; background-color: #FFFFFF;" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: #005CC5;">trap</span><span style="color: #032F62;"> &#39;echo &quot;函数返回了。&quot;&#39; RETURN</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span style="color: #6F42C1;">test_function</span><span>() {</span></span>
+<span class="giallo-l"><span style="color: #005CC5;">    echo</span><span style="color: #032F62;"> &quot;正在执行函数任务...&quot;</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"><span style="color: #6F42C1;">test_function</span></span></code></pre>
+<hr />
+<h2 id="5-qian-zai-wen-ti-yu-zhu-yi-shi-xiang">5. 潜在问题与注意事项</h2>
+<ol>
+<li>
+<p><strong>部分信号无法捕获</strong>：<code>SIGKILL</code> 和 <code>SIGSTOP</code> 是特殊信号，无法被 <code>trap</code> 捕获或阻止。这是 UNIX 系统的设计策略，无法绕过。</p>
+</li>
+<li>
+<p><strong>并发信号处理</strong>：当多个信号几乎同时触发时，Shell 可能会按顺序依次处理它们，但这可能引发意外行为，建议测试关键脚本。</p>
+</li>
+<li>
+<p><strong>复杂命令需注意转义</strong>：<code>trap</code> 中的命令如果包含 <code>$</code>、<code>"</code> 等特殊字符，可能需要正确转义。例如：</p>
+<pre class="giallo" style="color: #24292E; background-color: #FFFFFF;" ><code data-lang="shellscript"><span class="giallo-l"><span style="color: #005CC5;">trap</span><span style="color: #032F62;"> &#39;echo &quot;命令失败: $BASH_COMMAND&quot;&#39; ERR</span></span></code></pre></li>
+</ol>
+<hr />
+<h2 id="6-zong-jie">6. 总结</h2>
+<p><code>trap</code> 是 Shell 脚本中功能强大且不可或缺的工具。无论是资源清理、安全退出、错误处理还是调试跟踪，它都能为我们的脚本带来极大的灵活性与可靠性。</p>
+<p>通过结合信号特性与实际需求，合理设计脚本中的信号处理逻辑，可以避免意外问题的发生，提升脚本的健壮性和安全性。</p>
+
+    
+    <nav class="post-nav">
+      <span></span>
+      <a class="right" href="https://yinheli.com/blog/2024/web3-security-sss-tss-mpc-vss/"><span class="lbl">较早一篇 →</span><span class="ttl">web3 几个安全相关名词</span></a>
+    </nav>
+    
+    <div class="more" style="margin-top:50px">
+      <a class="more-link" href="https://yinheli.com/blog/">← 返回手记</a>
+    </div>
+  </article>
+  
+  
+  
+    
+      
+    
+  
+  <section class="comments" aria-labelledby="comments-title">
+    <div class="comments-head">
+      <h2 id="comments-title">评论</h2>
+      <p>评论托管在 GitHub Discussions，用 GitHub 账号登录后即可发言。</p>
+    </div>
+    <div class="giscus"></div>
+    <script src="https://giscus.app/client.js"
+      data-repo="yinheli/yinheli.github.com"
+      data-repo-id="MDEwOlJlcG9zaXRvcnkzMTUzMzI5OQ=="
+      data-category="General"
+      data-category-id="DIC_kwDOAeEo884CUUss"
+      data-mapping="pathname"
+      data-strict="0"
+      data-reactions-enabled="1"
+      data-emit-metadata="0"
+      data-input-position="top"
+      data-theme="https://yinheli.com/giscus-paper.css"
+      data-lang="zh-CN"
+      data-loading="lazy"
+      crossorigin="anonymous"
+      async>
+    </script>
+  </section>
+  
+</div>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="f-name">码农 Henry</p>
+      <p class="f-line">开源产品、商业交付、写给自己的手记。</p>
+    </div>
+    <div>
+      <p class="f-note">半成品也算作品，贴出来才知道缺哪块。</p>
+      <p class="f-fine">© 2026 · MADE WITH ZOLA · 手工打磨</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://yinheli.com/js/workbench.js?h=fd94560e877d7837cc9b" defer></script>
+</body>
+</html>
