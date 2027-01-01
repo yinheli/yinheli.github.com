@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>码农 Henry · English</title>
+    <subtitle>Code, products, and all sorts of stray thoughts.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://yinheli.com/en/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://yinheli.com/en/"/>
+    <icon>https://yinheli.com/img/fav.png</icon>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2027-01-02T00:00:00+00:00</updated>
+    <id>https://yinheli.com/en/atom.xml</id>
+    <entry xml:lang="en">
+        <title>The Scroll Wheel Felt Off, So I Made My Agent Go Read Papers</title>
+        <published>2027-01-02T00:00:00+00:00</published>
+        <updated>2027-01-02T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Henry</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://yinheli.com/en/blog/2027/from-feel-to-paper/"/>
+        <id>https://yinheli.com/en/blog/2027/from-feel-to-paper/</id>
+        
+        <summary type="html">Some people have their Agent write them a daily piece on things they might not know. I wasn&#39;t that systematic—I just ran into the same question while building a little phone remote.</summary>
+        
+        <content type="html" xml:base="https://yinheli.com/en/blog/2027/from-feel-to-paper/">&lt;p&gt;I often lie back in my ergonomic chair and zoom in on whatever&#39;s on my computer screen so I can still see it from where I&#39;m lying. That way I don&#39;t have to stare at the big monitor the whole time, and I can let my mind wander.&lt;/p&gt;
+&lt;p&gt;When I&#39;m reading a webpage or scrolling through old messages, I use a little tool I built to turn my phone into a scroll wheel and trackpad. That&#39;s around when I noticed a tiny stutter when scrolling slowly—barely there, but once I noticed it, it never went away.&lt;/p&gt;
+&lt;p&gt;I only knew it felt wrong. I had no idea why, or where to even start looking.&lt;/p&gt;
+&lt;p&gt;I ended up calling the tool Cursor Drop. I built it to solve a simple problem: typing at night is a pain. I live in a small apartment, so at night I have to speak really softly. The voice input on my computer works fine during the day, even in a noisy room, but at night, when I speak softly, it falls apart. Headphones didn&#39;t fix it either. I tried my phone, and it worked—the voice input on a phone is tuned for that device, with better pickup and better accuracy. So I thought: what if I could send input from my phone over to my computer? I still use the computer because it&#39;s hooked up to a big screen, which makes debugging and keeping tabs on my Agent a lot easier.&lt;/p&gt;
+&lt;p&gt;I couldn&#39;t figure out the scroll wheel thing on my own. So I told my Agent to hold off on the code and go read some papers first.&lt;/p&gt;
+&lt;h2 id=&quot;my-gut-only-gets-me-so-far&quot;&gt;My gut only gets me so far&lt;/h2&gt;
+&lt;p&gt;The first version already handled scroll inertia on the computer, not on the phone. I knew network latency would be too noticeable: if the phone had to keep sending frame after frame to keep the page moving after I let go, you&#39;d feel the stutter right away.&lt;/p&gt;
+&lt;p&gt;I know network latency is unavoidable. If you want the delay to disappear, the phone and the computer have to work together—the phone is the client, and the computer is its server. That intuition didn&#39;t come from any algorithm.&lt;/p&gt;
+&lt;p&gt;But that&#39;s as far as intuition gets me. The little stutter on slow scrolls was still there. I&#39;d never heard of the 1€ Filter, Kalman, or dead reckoning, and I didn&#39;t know if there was an existing fix.&lt;/p&gt;
+&lt;p&gt;I only knew one thing: problems like signal delay and input lag have definitely been studied by a lot of researchers, and there must be plenty of papers on them. Maybe I could learn something from their work.&lt;/p&gt;
+&lt;h2 id=&quot;i-made-it-go-look-first&quot;&gt;I made it go look first&lt;/h2&gt;
+&lt;p&gt;I first tried letting the Agent edit directly, but it started writing code right away, just following my vague instructions. After watching for a bit, something felt off: it had no guiding idea of its own. It was just changing things to match my fuzzy prompt, and that was never going to get me what I actually wanted. It also wasn&#39;t smart enough to think, &quot;Maybe someone wrote a paper about this—let me go look.&quot;&lt;/p&gt;
+&lt;p&gt;So I stopped it and said: problems like this—network latency, signal processing—have probably been studied a lot. Go look first, and see if any of it applies to this project.&lt;/p&gt;
+&lt;p&gt;The Agent came back with a breakdown: sampling, transport jitter, state estimation, prediction, and who takes over during interaction. It also listed a pile of papers. The most directly useful one was the 1€ Filter: filter harder at low speeds to smooth out jitter, and lighter at high speeds to cut lag.&lt;/p&gt;
+&lt;p&gt;I only skimmed the papers. I didn&#39;t have time to dig into the details, and I don&#39;t think those details mean much for this project. What I cared about was whether it felt good to use and how much the client and server were eating up; if the numbers were low and the experience was up to my expectations, that was enough. The algorithm is just a tool I lean on.&lt;/p&gt;
+&lt;p&gt;What I felt at that moment was: someone had studied this. I wasn&#39;t just poking around in the dark.&lt;/p&gt;
+&lt;h2 id=&quot;the-direction-was-right-but-it-still-felt-wrong&quot;&gt;The direction was right, but it still felt wrong&lt;/h2&gt;
+&lt;p&gt;The Agent started down the path it found: raise the output frame rate on the computer, interpolate by timestamp, and add adaptive smoothing on the phone.&lt;/p&gt;
+&lt;p&gt;When it raised the frame rate and added signal compensation, I could tell we were headed the right way. I couldn&#39;t explain the theory, but I knew it in my gut.&lt;/p&gt;
+&lt;p&gt;But the first version still kept a &quot;prediction&quot; idea: if a network packet was late, the computer would guess a little ahead along the current velocity, then correct once the packet arrived. It sounded reasonable, but in practice, when I scrolled down slowly, every so often it felt like it bounced upward for a moment. I watched my hand on the phone—it wasn&#39;t moving back. It wasn&#39;t a stray touch. It was the algorithm.&lt;/p&gt;
+&lt;p&gt;So I had it drop the guessing and only interpolate between two real samples by timestamp, with no prediction. A little latency I can live with; a backward bounce I can&#39;t. I chose the former.&lt;/p&gt;
+&lt;p&gt;Then there was another problem: when I tried to click on something precisely or select a bit of text, the cursor would shake like crazy within a tiny range. We traced it to the speed estimate: tiny finger jitters were adding up to a high speed, which loosened the filtering and raised the gain, blowing up the jitter. The fix was to low-pass the speed first, then tune the filter and gain based on that filtered speed—more filtering at low speeds, less at high speeds. That&#39;s what the 1€ Filter idea was really supposed to do.&lt;/p&gt;
+&lt;p&gt;I never read the paper closely, and I didn&#39;t calculate any parameters. My job was to describe what I saw—the bounce, the little stutters, the crazy shaking—and then try it myself and see if it felt right.&lt;/p&gt;
+&lt;p&gt;I still can&#39;t name those algorithms. But I can tell when something&#39;s off after one pass: does slow scrolling stutter, does the cursor shake when I try to be precise, does it ever bounce backward?&lt;/p&gt;
+&lt;h2 id=&quot;once-you-know-what-you-don-t-know&quot;&gt;Once you know what you don&#39;t know&lt;/h2&gt;
+&lt;p&gt;Lately I&#39;ve been seeing a few ways people use this: some have their Agent write them a daily essay about things &quot;you might not know&quot;; others have their Agent go through their past conversations and diagnose their blind spots. I think that&#39;s a lot more interesting than having an Agent write a few more lines of code.&lt;/p&gt;
+&lt;p&gt;It&#39;s hard to notice what you don&#39;t know. That&#39;s why the paper search stuck with me: I had no idea what papers existed, but the Agent could tell me. What it gave me wasn&#39;t just a set of papers—it was a map: what this problem is called, how it breaks down, which papers to read first. Later it also put together a list of things I should brush up on. I still only skimmed it, but at least now I know where to ask when I get stuck.&lt;/p&gt;
+&lt;p&gt;I used to think learning meant turning what you don&#39;t know into what you know. This time I realized the first step is admitting you don&#39;t know, then having the Agent lay that part out for you, and then trying to move forward a little. What tipped me off was still the feel of the thing.&lt;/p&gt;
+&lt;p&gt;I only asked once, in one specific hole I&#39;d fallen into. But seeing how other people do this made me realize it can be a more regular habit: instead of waiting to get stuck, have the Agent look over what I&#39;ve been working on lately, or do a quick blind-spot pass before I start something new. Next time something feels off and I can&#39;t say why, I&#39;ll probably stop and ask first. And eventually, I can make it a habit—have the Agent regularly tell me what I don&#39;t know.&lt;/p&gt;
+&lt;p&gt;One more thing: you can&#39;t just let an Agent thrash. It only does what your prompt tells it; thrashing away doesn&#39;t mean it&#39;ll hit the mark, and hitting the mark might just be dumb luck.&lt;/p&gt;
+&lt;p&gt;I still don&#39;t understand the algorithm. But the scroll wheel finally feels right.&lt;/p&gt;
+</content>
+    </entry>
+    <entry xml:lang="en">
+        <title>Profession or Job?</title>
+        <published>2027-01-01T00:00:00+00:00</published>
+        <updated>2027-01-01T00:00:00+00:00</updated>
+        
+        <author>
+          <name>Henry</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://yinheli.com/en/blog/2027/profession-or-job/"/>
+        <id>https://yinheli.com/en/blog/2027/profession-or-job/</id>
+        
+        <summary type="html">A question I&#39;m asking myself in the AI era: a job is a seat a company fills; a profession is a direction you throw yourself into.</summary>
+        
+        <content type="html" xml:base="https://yinheli.com/en/blog/2027/profession-or-job/">&lt;p&gt;I wrote this on my phone. I built myself a little tool that sends text straight from my phone to my computer, so I don&#39;t have to sit down at a keyboard. It doesn&#39;t make any money, nobody asked me to build it, and only a tiny handful of people need something like this, probably mostly me.&lt;/p&gt;
+&lt;p&gt;Building it makes me happy. That happiness, and where it fits in the AI era, is what this post is about.&lt;/p&gt;
+&lt;h2 id=&quot;a-profession-and-a-job-aren-t-the-same-thing&quot;&gt;A profession and a job aren&#39;t the same thing&lt;/h2&gt;
+&lt;p&gt;Lately I&#39;ve had a growing feeling: software development used to be treated as a profession. These days it feels more and more like a job.&lt;/p&gt;
+&lt;p&gt;In Chinese the two words often get used interchangeably, but I&#39;ve come to believe they&#39;re not the same thing at all.&lt;/p&gt;
+&lt;p&gt;A job is a seat in an organization: somebody needs to do this thing and deliver it. That somebody can be a person, but it doesn&#39;t have to be. It could be a robotic arm, a drone, or, these days, an AI. A job cares whether the work gets done. It doesn&#39;t much care who does it.&lt;/p&gt;
+&lt;p&gt;A delivery driver&#39;s seat asks for exactly one thing: get the order to the customer. Who the driver is, and whether the work is making them any better at delivering, is none of the seat&#39;s concern.&lt;/p&gt;
+&lt;p&gt;A lot of seats inside a company work the same way. A requirement, a ticket, a PR: what the company needs is for somebody to implement it and ship it. That seat wasn&#39;t designed for anyone to go deep on anything.&lt;/p&gt;
+&lt;p&gt;A profession is something else. It&#39;s a direction you can keep digging into, going deeper and deeper, getting more out of it along the way. It can pay a lot, or very little. But along that direction, you&#39;re happy and fulfilled. A job can&#39;t give you that.&lt;/p&gt;
+&lt;h2 id=&quot;tripping-each-other-up-is-just-the-rules-of-the-game&quot;&gt;Tripping each other up is just the rules of the game&lt;/h2&gt;
+&lt;p&gt;I&#39;ve worked as a tech lead, and I&#39;ve done my share of serious code reviews. Once you&#39;ve been on the organization&#39;s side, you see things more clearly: the seat has to be filled, and whoever fills it has to earn back what the seat costs.&lt;/p&gt;
+&lt;p&gt;Standing on that side, I also slowly noticed a whole other set of rules growing in the workplace.&lt;/p&gt;
+&lt;p&gt;The feeling I&#39;ve had the hardest time explaining these past couple of years is the tug-of-war that starts after you open a PR: the logic is fine, the implementation is basically fine, but the comments keep coming—this name is bad, that way of writing it is better, the code comments aren&#39;t clear enough. Each one sounds reasonable on its own. Together, it&#39;s hard to say how much better the product actually got.&lt;/p&gt;
+&lt;p&gt;I don&#39;t think these people are all acting in bad faith. Some genuinely believe that&#39;s the right way to write it. Others have two things mixed together: believing &quot;this is the right way&quot; and wanting their own seat to look valuable. Tripping someone up, or getting tripped up yourself, is basically how the game is played. It isn&#39;t really a matter of bad people. A seat needs output. If it can&#39;t produce, it&#39;s gone.&lt;/p&gt;
+&lt;p&gt;In the end, these arguments have little to do with whether the product got better, and a lot to do with what counts as right. The authority to decide what&#39;s right is exactly what a profession is supposed to keep for itself. Once it lands on a job, it turns into &quot;whoever sits in that seat decides.&quot;&lt;/p&gt;
+&lt;h2 id=&quot;in-sociology-a-profession-used-to-rest-on-three-things&quot;&gt;In sociology, a profession used to rest on three things&lt;/h2&gt;
+&lt;p&gt;Sociologists have offered plenty of definitions of a profession. Two ideas stuck with me. Everett Hughes said a profession needs two things: a license, meaning other people don&#39;t simply get to do this work; and a mandate, meaning the people in this profession get to define what counts as doing it right.&lt;/p&gt;
+&lt;p&gt;Later, Abbott argued that professions are really competing over jurisdiction: who gets to own a given problem, and who gets to decide.&lt;/p&gt;
+&lt;p&gt;Put all that together, and a profession rests on three things: a body of knowledge outsiders can&#39;t get their hands on, a gate they can&#39;t get through, and a measure of autonomy granted by society—we decide how this work is done, and outsiders stay out of it.&lt;/p&gt;
+&lt;p&gt;The price of those three things is that the profession answers for the consequences.&lt;/p&gt;
+&lt;p&gt;Now look at those three things again. Start with knowledge: LLMs have made a lot of it free for anyone. The gate is closing too—it&#39;s getting harder to get in from the outside. And what autonomy is left looks a lot more like a job: here&#39;s the work, deliver it to spec.&lt;/p&gt;
+&lt;p&gt;Look back at our field through that old lens, and you can see we&#39;ve lost something lately. The most important thing we&#39;ve lost is taste.&lt;/p&gt;
+&lt;h2 id=&quot;taste-is-the-one-thing-you-can-t-take-away&quot;&gt;Taste is the one thing you can&#39;t take away&lt;/h2&gt;
+&lt;p&gt;This is the word I&#39;ve been wanting to get to.&lt;/p&gt;
+&lt;p&gt;I once heard an interview with Wang Luo, who teaches game theory. The gist was: any skill that can be written down and encoded, AI can replace. What it can&#39;t take away is a person&#39;s taste, their perspective, and their sense of history. At the time I thought it sounded a little mystical. These past couple of years, I&#39;ve come around to thinking he&#39;s right.&lt;/p&gt;
+&lt;p&gt;So what is taste? Not the kind that&#39;s about which coffee you drink or whether you get art. It&#39;s the judgment you make when there&#39;s no rule to follow—knowing this is the right way to do it, knowing this direction is worth taking. For a developer, taste is clean, concise, logically clear code—and squeezing every last drop of performance out of it. In the AI era, it&#39;s still a good product experience—solving one specific person&#39;s specific need in some long-tail corner, elegantly and without burning resources. The joy of getting it built is part of that too.&lt;/p&gt;
+&lt;p&gt;Taste is subjective, but it isn&#39;t arbitrary. You can&#39;t write it down as a list of rules, yet two people with taste can stand in front of the same piece of work and more or less nod at the same things. The more you do, the sharper your standards get. Your peers will care, and they&#39;ll give you credit. They&#39;ll also change you.&lt;/p&gt;
+&lt;p&gt;Performance is a good example. You can measure it, but what counts as extreme performance? Would you trade some readability for 5% more speed, or keep the readability and take 3%? Who decides? The numbers are only half the story. The trade-off is a judgment call.&lt;/p&gt;
+&lt;p&gt;In the AI era, there&#39;s a twist I find interesting. Agents can already read code that isn&#39;t especially intuitive, so readability as a hard efficiency constraint is loosening. That tells you writing code that&#39;s clean, concise, and logically clear was never really about getting the machine to run it. It was a human choice. It used to be a &quot;have to.&quot; Now it&#39;s closer to an &quot;I want to.&quot;&lt;/p&gt;
+&lt;h2 id=&quot;the-joy-hasn-t-changed&quot;&gt;The joy hasn&#39;t changed&lt;/h2&gt;
+&lt;p&gt;It&#39;s happened to me more times than I can count: an algorithm won&#39;t come together, one step won&#39;t cooperate, or some hard problem is sitting in front of you and you have no idea where to start. Then you sink into it—an afternoon, a whole day, sometimes several days—your whole brain occupied with that one problem, and then you solve it. The joy of that moment is very concrete.&lt;/p&gt;
+&lt;p&gt;In the age of agents, the same feeling takes a different form: I have an idea, and then I spend an afternoon, or two or three days, making it real. The joy in that moment is essentially the same—the joy of building.&lt;/p&gt;
+&lt;p&gt;What&#39;s different is the scale. A few hundred or a few thousand lines used to solve a problem. Now it might take tens or hundreds of thousands of lines, and the problem turns into a bigger, more complex engineering effort. The details matter less than they used to. What matters is knowing what &quot;right&quot; looks like.&lt;/p&gt;
+&lt;p&gt;Once I&#39;d thought it through, I understood something: what I was chasing all those years wasn&#39;t &quot;writing code.&quot; Code was just the shape the urge to build took for me over the past dozen years or so. What I was chasing was the process of taking something you can imagine and making it exist—the path from stuck to clear.&lt;/p&gt;
+&lt;p&gt;The things that won&#39;t get replaced are, I think, the urge to build, the joy in that moment, and the bit of taste that slowly grows out of doing the work again and again.&lt;/p&gt;
+&lt;h2 id=&quot;a-job-is-handed-to-you-a-profession-is-something-you-throw-yourself-into&quot;&gt;A job is handed to you; a profession is something you throw yourself into&lt;/h2&gt;
+&lt;p&gt;A lot of people, myself included, are going through the motions in this work. It&#39;s not laziness. A job never asked you to be alive inside it. The company needs the seat filled. Society needs the seat filled. Neither cares about your profession.&lt;/p&gt;
+&lt;p&gt;The seat is given to you. It can be filled by AI. It can be filled by anyone who can deliver. Spending your energy proving you deserve the seat, or spending it on what counts as doing this right—those are two different things.&lt;/p&gt;
+&lt;p&gt;If you&#39;ve been writing code for about as many years, if you&#39;ve worn a title or two, and lately you have that vague feeling that something&#39;s off—then we&#39;re probably asking the same question:&lt;/p&gt;
+&lt;p&gt;When nobody asks me to do this anymore, what will I still want to do?&lt;/p&gt;
+&lt;p&gt;For me, the answer has started to show through: not the seat some company gave me, but the thing I&#39;m happy to keep pushing until it&#39;s usable, the tools that only I need. I&#39;m happy to give it a proper name, write a clean bit of logic, and leave a comment a person can actually understand.&lt;/p&gt;
+&lt;p&gt;That, to me, is what a profession is: the standard is yours, and you&#39;re willing to put your name on it.&lt;/p&gt;
+</content>
+    </entry>
+</feed>

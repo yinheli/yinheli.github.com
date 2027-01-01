@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh">
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-CN">
     <title>码农 Henry</title>
     <subtitle>敲代码，做产品，想些有的没的。</subtitle>
     <link rel="self" type="application/atom+xml" href="https://yinheli.com/atom.xml"/>
-    <link rel="alternate" type="text/html" href="https://yinheli.com"/>
+    <link rel="alternate" type="text/html" href="https://yinheli.com/"/>
+    <icon>https://yinheli.com/img/fav.png</icon>
     <generator uri="https://www.getzola.org/">Zola</generator>
     <updated>2027-01-02T00:00:00+00:00</updated>
     <id>https://yinheli.com/atom.xml</id>
@@ -13,11 +14,13 @@
         <updated>2027-01-02T00:00:00+00:00</updated>
         
         <author>
-          <name>Unknown</name>
+          <name>Henry</name>
         </author>
         
         <link rel="alternate" type="text/html" href="https://yinheli.com/blog/2027/from-feel-to-paper/"/>
         <id>https://yinheli.com/blog/2027/from-feel-to-paper/</id>
+        
+        <summary type="html">别人让 Agent 每天写一篇「你可能不知道的事」；我没做那么系统的事，只是在做一个手机遥控小工具时，碰到了同一个问题。</summary>
         
         <content type="html" xml:base="https://yinheli.com/blog/2027/from-feel-to-paper/">&lt;p&gt;我经常躺在人体工学椅上，把电脑上的文字放大一点，这样躺着也能瞄到。看网页、翻历史消息的时候，我用自己写的一个小工具，把手机当滚轮和触控板用。也是那段时间，我发现慢速滚动时有一种细小的卡顿，不明显，但一留意就一直在那儿。&lt;/p&gt;
 &lt;p&gt;我只知道它滑起来不对。问题出在哪，我不知道，也不知道这类问题该去查什么。&lt;/p&gt;
@@ -50,7 +53,6 @@
 &lt;p&gt;还有一点：不能让 Agent 蛮干。它只按提示词做事，蛮干不一定能做到点上，做到点上可能全凭运气。&lt;/p&gt;
 &lt;p&gt;算法我到今天也没弄懂。那个滚轮最后还是顺了。&lt;/p&gt;
 </content>
-        
     </entry>
     <entry xml:lang="zh">
         <title>职业，还是岗位</title>
@@ -58,11 +60,13 @@
         <updated>2027-01-01T00:00:00+00:00</updated>
         
         <author>
-          <name>Unknown</name>
+          <name>Henry</name>
         </author>
         
         <link rel="alternate" type="text/html" href="https://yinheli.com/blog/2027/profession-or-job/"/>
         <id>https://yinheli.com/blog/2027/profession-or-job/</id>
+        
+        <summary type="html">写在 AI 时代的一次自问：岗位是公司的一个位置，职业是自己投进去的方向。</summary>
         
         <content type="html" xml:base="https://yinheli.com/blog/2027/profession-or-job/">&lt;p&gt;这篇文章是在手机上写的。我给自己写了一个小工具，把手机上的文字直接发到电脑上，不用坐到键盘前面。它不赚钱，没人要求我做，有这种需求的人大概只有很小一撮，也许主要就是我自己。&lt;/p&gt;
 &lt;p&gt;做它的时候是快乐的。这篇文章想聊的，就是这一点快乐，和它在 AI 时代的位置。&lt;/p&gt;
@@ -107,7 +111,6 @@
 &lt;p&gt;对我来说，答案已经露出来了一点：不是哪家公司给我的位置，是那个我推到「能用了」就会开心的东西，是那些只有我自己需要的工具。我愿意给它取一个合适的名字，写一段干净的逻辑，留一句让人看得懂的注释。&lt;/p&gt;
 &lt;p&gt;这就是我理解的职业：标准是你自己定的，你也愿意为它签上名字。&lt;/p&gt;
 </content>
-        
     </entry>
     <entry xml:lang="zh">
         <title>shell 脚本中的 `trap` 命令</title>
@@ -115,11 +118,13 @@
         <updated>2024-12-02T00:00:00+00:00</updated>
         
         <author>
-          <name>Unknown</name>
+          <name>Henry</name>
         </author>
         
         <link rel="alternate" type="text/html" href="https://yinheli.com/blog/2024/trap/"/>
         <id>https://yinheli.com/blog/2024/trap/</id>
+        
+        <summary type="html">Shell 的 trap 命令像 defer/finally：捕获信号或 EXIT 事件，在脚本退出前完成清理、日志和错误处理。</summary>
         
         <content type="html" xml:base="https://yinheli.com/blog/2024/trap/">&lt;p&gt;shell 脚本中有类似编程里的 defer, finally, register_shutdown_function 处理效果吗？有的，就是 &lt;code&gt;trap&lt;/code&gt; 命令。&lt;/p&gt;
 &lt;h2 id=&quot;1-shen-me-shi-trap&quot;&gt;1. 什么是 &lt;code&gt;trap&lt;/code&gt;？&lt;/h2&gt;
@@ -245,7 +250,6 @@
 &lt;p&gt;&lt;code&gt;trap&lt;/code&gt; 是 Shell 脚本中功能强大且不可或缺的工具。无论是资源清理、安全退出、错误处理还是调试跟踪，它都能为我们的脚本带来极大的灵活性与可靠性。&lt;/p&gt;
 &lt;p&gt;通过结合信号特性与实际需求，合理设计脚本中的信号处理逻辑，可以避免意外问题的发生，提升脚本的健壮性和安全性。&lt;/p&gt;
 </content>
-        
     </entry>
     <entry xml:lang="zh">
         <title>web3 几个安全相关名词</title>
@@ -253,11 +257,13 @@
         <updated>2024-06-19T00:00:00+00:00</updated>
         
         <author>
-          <name>Unknown</name>
+          <name>Henry</name>
         </author>
         
         <link rel="alternate" type="text/html" href="https://yinheli.com/blog/2024/web3-security-sss-tss-mpc-vss/"/>
         <id>https://yinheli.com/blog/2024/web3-security-sss-tss-mpc-vss/</id>
+        
+        <summary type="html">梳理 Web3 安全里的几个名词：Shamir 秘密共享（SSS）、门限签名（TSS）、多方计算（MPC）、可验证秘密共享（VSS）与多签（Multisig）。</summary>
         
         <content type="html" xml:base="https://yinheli.com/blog/2024/web3-security-sss-tss-mpc-vss/">&lt;h1 id=&quot;shamir-s-secret-sharing-sss&quot;&gt;Shamir&#39;s secret sharing (SSS)&lt;/h1&gt;
 &lt;p&gt;是一种基于多项式插值的秘密共享方案。它将秘密信息分割成多个部分，每个部分称为“秘密份额”。只有收集到足够数量的秘密份额，才能使用多项式插值方法还原原始秘密。&lt;/p&gt;
@@ -331,7 +337,6 @@
 &lt;li&gt;https://en.wikipedia.org/wiki/Threshold_cryptosystem&lt;/li&gt;
 &lt;/ul&gt;
 </content>
-        
     </entry>
     <entry xml:lang="zh">
         <title>ucloud CDN 日志解析</title>
@@ -339,18 +344,19 @@
         <updated>2024-04-20T00:00:00+00:00</updated>
         
         <author>
-          <name>Unknown</name>
+          <name>Henry</name>
         </author>
         
         <link rel="alternate" type="text/html" href="https://yinheli.com/blog/2024/ucloud-cdn-log-parser/"/>
         <id>https://yinheli.com/blog/2024/ucloud-cdn-log-parser/</id>
+        
+        <summary type="html">用 Rust 写一个 ucloud CDN 日志解析小工具，把日志转成 Parquet 后交给 DuckDB 或 ClickHouse 分析。</summary>
         
         <content type="html" xml:base="https://yinheli.com/blog/2024/ucloud-cdn-log-parser/">&lt;p&gt;前几天遇到 ucloud CDN 服务的带宽报警，而他们的后台对流量分析这块太弱了，于是看了下文档对照写了个&lt;a rel=&quot;external&quot; href=&quot;https://github.com/yinheli/ucloud-cdn-log-parser&quot;&gt;日志解析&lt;/a&gt;，主要是练手 rust，又有一年多没有做 rust 的项目了。&lt;/p&gt;
 &lt;p&gt;这个工具只是简单的用正则对日志文件做了解析，具体的分析需要再配合其他工具处理，我这里比较推荐使用 duckdb 或者 clickhouse (local)。将数据解析转换为 parquet 后压缩率很高。&lt;/p&gt;
 &lt;p&gt;顺便发现 duckdb 的 csv/tsv 数据导入 parquet 比 clickhouse 支持的更好，感觉数据类型的推理更智能。&lt;/p&gt;
 &lt;p&gt;具体使用姿势参考项目的 &lt;a rel=&quot;external&quot; href=&quot;https://github.com/yinheli/ucloud-cdn-log-parser?tab=readme-ov-file#usage&quot;&gt;readme&lt;/a&gt; 。&lt;/p&gt;
 </content>
-        
     </entry>
     <entry xml:lang="zh">
         <title>用抢占式节点做视频转码</title>
@@ -358,16 +364,17 @@
         <updated>2024-04-01T00:00:00+00:00</updated>
         
         <author>
-          <name>Unknown</name>
+          <name>Henry</name>
         </author>
         
         <link rel="alternate" type="text/html" href="https://yinheli.com/blog/2024/transcode-with-spot/"/>
         <id>https://yinheli.com/blog/2024/transcode-with-spot/</id>
         
+        <summary type="html">两千多万个视频转码，用阿里云 ACK 加抢占式 ECI 自建服务，把四十多万预算压到不到一万。</summary>
+        
         <content type="html" xml:base="https://yinheli.com/blog/2024/transcode-with-spot/">&lt;p&gt;最近有一批阿里云OSS存储的视频要做视频转码，量比较大，有2千多万个视频视频文件，平均时长 17s 左右。我们需要转出多个版本 &amp;amp; 水印这样转码时长就成倍增加，如果用阿里云的转码服务，叠加折扣券，预算下来要40多万，最后自己写了个服务，用 ACK + 抢占式 ECI，不到总花费不到一万，省了一大笔。&lt;/p&gt;
 &lt;p&gt;推荐 ecs.hfc6.large 机型，起初用的 ecs.c6.large 后来发现 hfc6 不仅有 5%~7%左右性能提升，价格却还能节省 62% ，当然抢占式机型的价格是浮动的，不过短期内浮动不是很大。&lt;/p&gt;
 </content>
-        
     </entry>
     <entry xml:lang="zh">
         <title>postgresql 大版本升级</title>
@@ -375,11 +382,13 @@
         <updated>2023-12-22T00:00:00+00:00</updated>
         
         <author>
-          <name>Unknown</name>
+          <name>Henry</name>
         </author>
         
         <link rel="alternate" type="text/html" href="https://yinheli.com/blog/2023/postgresql-upgrade/"/>
         <id>https://yinheli.com/blog/2023/postgresql-upgrade/</id>
+        
+        <summary type="html">记录 Gitea 的 Helm 升级带来的 PostgreSQL 大版本升级：备份、initdb 与 pg_upgrade 步骤。</summary>
         
         <content type="html" xml:base="https://yinheli.com/blog/2023/postgresql-upgrade/">&lt;p&gt;gitea 的 helm 升级连带升级了 postgresql , postgresql 的大版本升级比较麻烦，这里记录下。&lt;/p&gt;
 &lt;ul&gt;
@@ -413,7 +422,6 @@
 &lt;li&gt;https://github.com/bitnami/charts/issues/8025&lt;/li&gt;
 &lt;/ul&gt;
 </content>
-        
     </entry>
     <entry xml:lang="zh">
         <title>本地运行 loki 查询</title>
@@ -421,11 +429,13 @@
         <updated>2023-12-12T00:00:00+00:00</updated>
         
         <author>
-          <name>Unknown</name>
+          <name>Henry</name>
         </author>
         
         <link rel="alternate" type="text/html" href="https://yinheli.com/blog/2023/loki-local/"/>
         <id>https://yinheli.com/blog/2023/loki-local/</id>
+        
+        <summary type="html">本地用 Docker Compose 跑 Loki，配合 LogQL 临时分析 CDN 域名日志与趋势。</summary>
         
         <content type="html" xml:base="https://yinheli.com/blog/2023/loki-local/">&lt;p&gt;loki 的 &lt;a rel=&quot;external&quot; href=&quot;https://grafana.com/docs/loki/latest/query/&quot;&gt;LogQL&lt;/a&gt; 使用体验还是很好的，一方面能过滤查询，另一方面还能看到日志的趋势。&lt;/p&gt;
 &lt;p&gt;我的场景是要临时分析 CDN 的某个域名的日志&lt;/p&gt;
@@ -523,7 +533,6 @@
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    r&lt;/span&gt;&lt;span style=&quot;color: #D73A49;&quot;&gt; =&lt;/span&gt;&lt;span&gt; httpx.post(&lt;/span&gt;&lt;span style=&quot;color: #032F62;&quot;&gt;&amp;#39;http://127.0.0.1:3100/loki/api/v1/push&amp;#39;&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;span style=&quot;color: #E36209;&quot;&gt; json&lt;/span&gt;&lt;span style=&quot;color: #D73A49;&quot;&gt;=&lt;/span&gt;&lt;span&gt;data)&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #D73A49;&quot;&gt;    if&lt;/span&gt;&lt;span&gt; r.status_code&lt;/span&gt;&lt;span style=&quot;color: #D73A49;&quot;&gt; !=&lt;/span&gt;&lt;span style=&quot;color: #005CC5;&quot;&gt; 204&lt;/span&gt;&lt;span&gt;:&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #005CC5;&quot;&gt;        print&lt;/span&gt;&lt;span&gt;(r.status_code, r.text)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
-        
     </entry>
     <entry xml:lang="zh">
         <title>pytorch 镜像</title>
@@ -531,11 +540,13 @@
         <updated>2023-08-08T00:00:00+00:00</updated>
         
         <author>
-          <name>Unknown</name>
+          <name>Henry</name>
         </author>
         
         <link rel="alternate" type="text/html" href="https://yinheli.com/blog/2023/pytorch-mirror/"/>
         <id>https://yinheli.com/blog/2023/pytorch-mirror/</id>
+        
+        <summary type="html">从镜像站批量拷贝 PyTorch wheels 下载链接，配置 .pypirc 后用 twine 上传到 Nexus 私服。</summary>
         
         <content type="html" xml:base="https://yinheli.com/blog/2023/pytorch-mirror/">&lt;p&gt;pytorch 仅有一个 wheels 下载站 https://download.pytorch.org/whl ,当然 pip 是可以识别 &lt;code&gt;find-links&lt;/code&gt; 类型的，但是在国内的网络环境下，下载却非常慢，尝试用上海交大的镜像，能临时解决问题，不过我们要在项目中构建 Docker 镜像，还是用免费的 nexus 私服构建代理比较合适。&lt;/p&gt;
 &lt;p&gt;而 nexus 私服的 pypi 只支持代理 pypi 的上游，不支持 &lt;code&gt;find-links&lt;/code&gt; 规范，故曲线救国，先手动把 whl 包下载下来，再用 &lt;code&gt;twine&lt;/code&gt; 上传/发布到私服。&lt;/p&gt;
@@ -563,7 +574,6 @@
 &lt;li&gt;记得在 pypi group 里加上发布的那个 self-host 仓库&lt;/li&gt;
 &lt;/ol&gt;
 </content>
-        
     </entry>
     <entry xml:lang="zh">
         <title>nginx url decode issue</title>
@@ -571,11 +581,13 @@
         <updated>2023-02-07T00:00:00+00:00</updated>
         
         <author>
-          <name>Unknown</name>
+          <name>Henry</name>
         </author>
         
         <link rel="alternate" type="text/html" href="https://yinheli.com/blog/2023/nginx-url-decode-issue/"/>
         <id>https://yinheli.com/blog/2023/nginx-url-decode-issue/</id>
+        
+        <summary type="html">升级 Bitbucket 后文件名带括号仍无法查看，最终用 nginx njs 模块和 auth_request 解决代理层 URL 解码问题。</summary>
         
         <content type="html" xml:base="https://yinheli.com/blog/2023/nginx-url-decode-issue/">&lt;p&gt;公司的 bitbucket 已使用多年，最近计划升级，主要期望解决 nextjs 项目中文件名带有括号时 bitbucket 无法在 web 端查看代码的问题，发现升级完成后问题依旧，而相同版本，本地实验环境则没有发现这个问题，突然想到是不是中间代理层的问题，直连后 bitbucket (tomcat) 服务后发现果然没有这个问题，没想到困扰了这么久的问题居然是 nginx 导致的……&lt;/p&gt;
 &lt;p&gt;尝试了多种方式，包括 rewrite 等，&lt;code&gt;proxy_pass&lt;/code&gt; 依旧转发的内容会先做 url decode，这导致了后端server无法处理，最后本想用 lua 来试试，不过代理网关那边是 &lt;code&gt;apt&lt;/code&gt; 直接安装的 nginx，改为 openresty 改动还有点大，遂试试 apt 安装 &lt;a rel=&quot;external&quot; href=&quot;https://nginx.org/en/docs/njs/install.html&quot;&gt;&lt;code&gt;nginx-module-njs&lt;/code&gt;&lt;/a&gt;.&lt;/p&gt;
@@ -605,7 +617,6 @@
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  r.&lt;/span&gt;&lt;span style=&quot;color: #6F42C1;&quot;&gt;return&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span style=&quot;color: #005CC5;&quot;&gt;200&lt;/span&gt;&lt;span&gt;);&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #D73A49;&quot;&gt;export default&lt;/span&gt;&lt;span&gt; {urlencode};&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
-        
     </entry>
     <entry xml:lang="zh">
         <title>kubernetes node shell plugin</title>
@@ -613,11 +624,13 @@
         <updated>2023-01-29T00:00:00+00:00</updated>
         
         <author>
-          <name>Unknown</name>
+          <name>Henry</name>
         </author>
         
         <link rel="alternate" type="text/html" href="https://yinheli.com/blog/2023/k8s-node-shell/"/>
         <id>https://yinheli.com/blog/2023/k8s-node-shell/</id>
+        
+        <summary type="html">把 Lens 的节点 shell 能力做成 kubectl 插件，用特权 Pod 进入 Kubernetes 节点排查问题。</summary>
         
         <content type="html" xml:base="https://yinheli.com/blog/2023/k8s-node-shell/">&lt;p&gt;&lt;code&gt;kubectl exec&lt;/code&gt; 可以进到 pod 容器内获取 shell，有时候需要 shell 到 node，而原生的 &lt;code&gt;kubectl debug&lt;/code&gt; 虽然支持但是不支持特权模式，拿不到 root 权限，也不能用宿主机上的大部分工具，发现 &lt;code&gt;Lens&lt;/code&gt; 上有这个功能，把核心的部分拷贝出来，做成脚本，作为 &lt;code&gt;kubectl&lt;/code&gt; 插件。&lt;/p&gt;
 &lt;p&gt;将 &lt;code&gt;kubectl-shell&lt;/code&gt; 放到 &lt;code&gt;PATH&lt;/code&gt; 即可， &lt;code&gt;kubectl shell &amp;lt;node-name&amp;gt;&lt;/code&gt;&lt;/p&gt;
@@ -660,7 +673,6 @@
 &lt;p&gt;P.S.&lt;/p&gt;
 &lt;p&gt;发现已有社区相关&lt;a rel=&quot;external&quot; href=&quot;https://github.com/kvaps/kubectl-node-shell&quot;&gt;插件&lt;/a&gt;了，下次可以先去 &lt;a rel=&quot;external&quot; href=&quot;https://krew.sigs.k8s.io/plugins/&quot;&gt;krew&lt;/a&gt; 找一下 :)&lt;/p&gt;
 </content>
-        
     </entry>
     <entry xml:lang="zh">
         <title>kaniko build cli</title>
@@ -668,11 +680,13 @@
         <updated>2023-01-18T00:00:00+00:00</updated>
         
         <author>
-          <name>Unknown</name>
+          <name>Henry</name>
         </author>
         
         <link rel="alternate" type="text/html" href="https://yinheli.com/blog/2023/kaniko-build-cli/"/>
         <id>https://yinheli.com/blog/2023/kaniko-build-cli/</id>
+        
+        <summary type="html">用 Python click 写一个 kaniko-build CLI，在 k8s 集群里构建镜像，支持挂载 PV 和远程 Git 仓库。</summary>
         
         <content type="html" xml:base="https://yinheli.com/blog/2023/kaniko-build-cli/">&lt;p&gt;造了个 cli 工具，&lt;a rel=&quot;external&quot; href=&quot;https://github.com/yinheli/kaniko-build&quot;&gt;kaniko-build&lt;/a&gt; 用于在 k8s 集群中打包镜像。&lt;/p&gt;
 &lt;p&gt;kaniko 是我们用的比较多的工具，包括 tekton 流水线上也在使用，如果在本地调试，此前要么是本地 docker build 要么就是几个 bash 脚本，构建环境和创建构建资源，这次把这些脚本整理了一下，写成 python 脚本，用 &lt;code&gt;click&lt;/code&gt; 这个包很快就做成一个 cli 工具，而相关的 yaml 文件则使用模板渲染丢给 kubectl pipe，觉得清爽方便了很多。&lt;/p&gt;
@@ -682,7 +696,6 @@
 &lt;li&gt;kaniko &lt;a rel=&quot;external&quot; href=&quot;https://github.com/GoogleContainerTools/kaniko&quot;&gt;https://github.com/GoogleContainerTools/kaniko&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
 </content>
-        
     </entry>
     <entry xml:lang="zh">
         <title>阿里云 k8s ingress xff 问题</title>
@@ -690,11 +703,13 @@
         <updated>2023-01-17T00:00:00+00:00</updated>
         
         <author>
-          <name>Unknown</name>
+          <name>Henry</name>
         </author>
         
         <link rel="alternate" type="text/html" href="https://yinheli.com/blog/2023/aliyun-k8s-ingress-xff-issue/"/>
         <id>https://yinheli.com/blog/2023/aliyun-k8s-ingress-xff-issue/</id>
+        
+        <summary type="html">排查阿里云 k8s ingress 拿不到真实客户端 IP 的问题，通过 nginx-ingress ConfigMap 修正 X-Forwarded-For 配置。</summary>
         
         <content type="html" xml:base="https://yinheli.com/blog/2023/aliyun-k8s-ingress-xff-issue/">&lt;p&gt;在排查 IP 问题的时候发现记录的 IP 有明显问题，都是运营商或者机房的，感觉 xff 出问题了，修改 nginx-ingress 的 ConfigMap 解决，以下为推荐配置，请参考官方文档和业务情况适当调整&lt;/p&gt;
 &lt;pre class=&quot;giallo&quot; style=&quot;color: #24292E; background-color: #FFFFFF;&quot; &gt;&lt;code data-lang=&quot;yaml&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #22863A;&quot;&gt;generate-request-id&lt;/span&gt;&lt;span&gt;:&lt;/span&gt;&lt;span style=&quot;color: #032F62;&quot;&gt; &amp;quot;true&amp;quot;&lt;/span&gt;&lt;/span&gt;
@@ -713,7 +728,6 @@
 &lt;li&gt;&lt;a rel=&quot;external&quot; href=&quot;https://help.aliyun.com/document_detail/86531.html&quot;&gt;https://help.aliyun.com/document_detail/86531.html&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
 </content>
-        
     </entry>
     <entry xml:lang="zh">
         <title>阿里云 k8s 节约成本记录</title>
@@ -721,11 +735,13 @@
         <updated>2023-01-11T00:00:00+00:00</updated>
         
         <author>
-          <name>Unknown</name>
+          <name>Henry</name>
         </author>
         
         <link rel="alternate" type="text/html" href="https://yinheli.com/blog/2023/aliyun-k8s-reduce-costs/"/>
         <id>https://yinheli.com/blog/2023/aliyun-k8s-reduce-costs/</id>
+        
+        <summary type="html">阿里云 ASK 集群降本实践：测试环境定时缩容、抢占式实例与 LCU 计费，该环境节省超过 70%。</summary>
         
         <content type="html" xml:base="https://yinheli.com/blog/2023/aliyun-k8s-reduce-costs/">&lt;h1 id=&quot;bei-jing&quot;&gt;背景&lt;/h1&gt;
 &lt;p&gt;公司部分阿里云的项目逐步迁入阿里云的 K8S，由于业务场景需求，迁入版本为 ASK，ASK 是构建在 ECI 之上的，所以所有的工作负载，pod 实际上是对应 ECI 的一个容器，如没有明确指定配置或设定 &lt;code&gt;resource&lt;/code&gt; 默认为 &lt;code&gt;2cpu,4G&lt;/code&gt; 版本，并且按需付费。&lt;/p&gt;
@@ -755,7 +771,6 @@
 &lt;li&gt;更多&lt;a rel=&quot;external&quot; href=&quot;https://help.aliyun.com/document_detail/186939.html&quot;&gt;注解说明&lt;/a&gt;， 如抢占式突发性能实例&lt;/li&gt;
 &lt;/ul&gt;
 </content>
-        
     </entry>
     <entry xml:lang="zh">
         <title>hello world, hello rust</title>
@@ -763,15 +778,16 @@
         <updated>2023-01-11T00:00:00+00:00</updated>
         
         <author>
-          <name>Unknown</name>
+          <name>Henry</name>
         </author>
         
         <link rel="alternate" type="text/html" href="https://yinheli.com/blog/2023/hello-world-hello-rust/"/>
         <id>https://yinheli.com/blog/2023/hello-world-hello-rust/</id>
         
+        <summary type="html">博客从 Hugo 迁到 Zola，偏爱 Rust。</summary>
+        
         <content type="html" xml:base="https://yinheli.com/blog/2023/hello-world-hello-rust/">&lt;p&gt;blog 从 hugo 迁入 &lt;a rel=&quot;external&quot; href=&quot;https://github.com/getzola/zola&quot;&gt;zola&lt;/a&gt; 偏爱 rust。&lt;/p&gt;
 </content>
-        
     </entry>
     <entry xml:lang="zh">
         <title>stable diffusion</title>
@@ -779,11 +795,13 @@
         <updated>2022-10-07T00:00:00+00:00</updated>
         
         <author>
-          <name>Unknown</name>
+          <name>Henry</name>
         </author>
         
         <link rel="alternate" type="text/html" href="https://yinheli.com/blog/2023/learn-stable-diffusion/"/>
         <id>https://yinheli.com/blog/2023/learn-stable-diffusion/</id>
+        
+        <summary type="html">从程序员角度学习 Stable Diffusion</summary>
         
         <content type="html" xml:base="https://yinheli.com/blog/2023/learn-stable-diffusion/">&lt;h1 id=&quot;kai-shi&quot;&gt;开始&lt;/h1&gt;
 &lt;p&gt;https://github.com/AUTOMATIC1111/stable-diffusion-webui
@@ -818,7 +836,6 @@ https://github.com/comfyanonymous/ComfyUI&lt;/p&gt;
 &lt;li&gt;哩布哩布 https://www.liblib.ai/&lt;/li&gt;
 &lt;/ul&gt;
 </content>
-        
     </entry>
     <entry xml:lang="zh">
         <title>Greenplum 入门</title>
@@ -826,11 +843,13 @@ https://github.com/comfyanonymous/ComfyUI&lt;/p&gt;
         <updated>2020-03-11T00:00:00+00:00</updated>
         
         <author>
-          <name>Unknown</name>
+          <name>Henry</name>
         </author>
         
         <link rel="alternate" type="text/html" href="https://yinheli.com/blog/2020/greenplum-get-starting/"/>
         <id>https://yinheli.com/blog/2020/greenplum-get-starting/</id>
+        
+        <summary type="html">Greenplum 安装及基本概念入门</summary>
         
         <content type="html" xml:base="https://yinheli.com/blog/2020/greenplum-get-starting/">&lt;p&gt;Greenplum 数据库是 shared nothing 的分析型 MPP 数据库。近期由于老婆的项目组在使用，我也顺便了解学习下。记录下主要的流程步骤备忘。&lt;/p&gt;
 &lt;p&gt;如果你参考我的文档，需要对 Greenplum 的架构有个大概的了解，官网和中文社区是个好去处。&lt;/p&gt;
@@ -994,7 +1013,6 @@ https://github.com/comfyanonymous/ComfyUI&lt;/p&gt;
 &lt;li&gt;pivotal gpdp: https://gpdb.docs.pivotal.io/6-4/main/index.html&lt;/li&gt;
 &lt;/ul&gt;
 </content>
-        
     </entry>
     <entry xml:lang="zh">
         <title>GORM 自定义数据类型的处理</title>
@@ -1002,11 +1020,13 @@ https://github.com/comfyanonymous/ComfyUI&lt;/p&gt;
         <updated>2018-05-17T00:00:00+00:00</updated>
         
         <author>
-          <name>Unknown</name>
+          <name>Henry</name>
         </author>
         
         <link rel="alternate" type="text/html" href="https://yinheli.com/blog/2018/gorm-custom-type/"/>
         <id>https://yinheli.com/blog/2018/gorm-custom-type/</id>
+        
+        <summary type="html">GORM 自定义数据类型</summary>
         
         <content type="html" xml:base="https://yinheli.com/blog/2018/gorm-custom-type/">&lt;p&gt;如果有自定的数据类型，关键是实现 sql 的序列和反序列化方法，即: &lt;code&gt;driver.Valuer&lt;/code&gt; &lt;code&gt;sql.Scanner&lt;/code&gt; 接口。&lt;/p&gt;
 &lt;p&gt;例如有如下数据结构&lt;/p&gt;
@@ -1112,7 +1132,6 @@ https://github.com/comfyanonymous/ComfyUI&lt;/p&gt;
 &lt;li&gt;https://echo.labstack.com/guide/request&lt;/li&gt;
 &lt;/ul&gt;
 </content>
-        
     </entry>
     <entry xml:lang="zh">
         <title>远程初始化树莓派</title>
@@ -1120,11 +1139,13 @@ https://github.com/comfyanonymous/ComfyUI&lt;/p&gt;
         <updated>2017-09-06T00:00:00+00:00</updated>
         
         <author>
-          <name>Unknown</name>
+          <name>Henry</name>
         </author>
         
         <link rel="alternate" type="text/html" href="https://yinheli.com/blog/2017/raspberry-install-without-keyboard/"/>
         <id>https://yinheli.com/blog/2017/raspberry-install-without-keyboard/</id>
+        
+        <summary type="html">通过远程 WiFi 方式初始化树莓派</summary>
         
         <content type="html" xml:base="https://yinheli.com/blog/2017/raspberry-install-without-keyboard/">&lt;p&gt;没有键盘，显示器，只有 wifi 网络的情况下，启用 树莓派, 官方下载树莓派镜像，使用 Etcher 刷入 sd 卡&lt;/p&gt;
 &lt;p&gt;在 sd 卡根目录创建空白 ssh 文件，标记启用 ssh&lt;/p&gt;
@@ -1148,7 +1169,6 @@ https://github.com/comfyanonymous/ComfyUI&lt;/p&gt;
 &lt;p&gt;配置 wifi 重连&lt;/p&gt;
 &lt;pre class=&quot;giallo&quot; style=&quot;color: #24292E; background-color: #FFFFFF;&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;cp /etc/ifplugd/action.d/ifupdown /etc/ifplugd/action.d/ifupdown.bak&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;cp /etc/wpa_supplicant/ifupdown.sh /etc/ifplugd/action.d/ifupdown&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
-        
     </entry>
     <entry xml:lang="zh">
         <title>iptables 笔记</title>
@@ -1156,13 +1176,15 @@ https://github.com/comfyanonymous/ComfyUI&lt;/p&gt;
         <updated>2015-02-11T00:00:00+00:00</updated>
         
         <author>
-          <name>Unknown</name>
+          <name>Henry</name>
         </author>
         
         <link rel="alternate" type="text/html" href="https://yinheli.com/blog/2015/iptables-notes/"/>
         <id>https://yinheli.com/blog/2015/iptables-notes/</id>
         
-        <summary type="html">&lt;p&gt;看看服务器都已经应用了哪些规则&lt;/p&gt;
+        <summary type="html">iptables 常用命令备忘：查看与清空规则、放行 SSH 建立连接的顺序，以及默认链策略设置。</summary>
+        
+        <content type="html" xml:base="https://yinheli.com/blog/2015/iptables-notes/">&lt;p&gt;看看服务器都已经应用了哪些规则&lt;/p&gt;
 &lt;pre class=&quot;giallo&quot; style=&quot;color: #24292E; background-color: #FFFFFF;&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;iptables -L -n&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;iptables -Z&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;清理掉全部的规则&lt;/p&gt;
@@ -1216,8 +1238,58 @@ https://github.com/comfyanonymous/ComfyUI&lt;/p&gt;
 &lt;p&gt;&lt;code&gt;iptables -L -n --line-numbers&lt;/code&gt; 使用 &lt;code&gt;--line-numbers&lt;/code&gt; 打印行, 然后删除行
 例如: &lt;code&gt;iptables -D INPUT 2&lt;/code&gt;&lt;/p&gt;
 &lt;p&gt;保存所有改动&lt;/p&gt;
-&lt;pre class=&quot;giallo&quot; style=&quot;color: #24292E; background-color: #FFFFFF;&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;/etc/init.d/iptables save&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</summary>
-        
+&lt;pre class=&quot;giallo&quot; style=&quot;color: #24292E; background-color: #FFFFFF;&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;/etc/init.d/iptables save&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;span id=&quot;continue-reading&quot;&gt;&lt;/span&gt;&lt;pre class=&quot;giallo&quot; style=&quot;color: #24292E; background-color: #FFFFFF;&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# 完整应用脚本, 用于快速初始化服务器 iptables&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;iptables -L -n&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;iptables -P INPUT ACCEPT&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;iptables -P OUTPUT ACCEPT&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;iptables -P FORWARD ACCEPT&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;iptables -F&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;iptables -X&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;iptables -Z&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;iptables -A INPUT -p icmp -j ACCEPT&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;iptables -A INPUT -i lo -j ACCEPT&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;iptables -A INPUT 1 -p tcp --dport 22 -m limit --limit 3/minute --limit-burst 8 -j LOG --log-prefix ssh-burst:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;iptables -A INPUT -p tcp --dport 22 -m state --state NEW -m recent --set&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;iptables -A INPUT -p tcp --dport 22 -m state --state NEW -m recent --update --seconds 10 --hitcount 5 -j DROP&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;iptables -A INPUT -p tcp --dport 22 -m state --state NEW -m recent --update --seconds 10 --hitcount 5 -j LOG --log-prefix ssh-conn-max-times:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;iptables -A INPUT -p tcp --syn --dport 22 -m connlimit --connlimit-above 30  -j DROP&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;iptables -A INPUT -p tcp --dport 22 -j ACCEPT&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;iptables -P INPUT DROP&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;iptables -P OUTPUT ACCEPT&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;iptables -P FORWARD ACCEPT&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;iptables -A INPUT -p tcp --dport 25000 -m state --state NEW -m recent --set&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;iptables -A INPUT -p tcp --dport 25000 -m state --state NEW -m recent --update --seconds 10 --hitcount 10 -j DROP&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;iptables -A INPUT -p tcp --dport 25000 -m state --state NEW -m recent --update --seconds 10 --hitcount 10 -j LOG --log-prefix app-conn-max-time:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;iptables -A INPUT -p tcp --syn --dport 25000 -m connlimit --connlimit-above 10 -j DROP&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;iptables -A INPUT -p tcp --dport 25000 -j ACCEPT&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;iptables -A INPUT -p tcp --syn --dport 80 -m connlimit --connlimit-above 60 -j DROP&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;iptables -A INPUT -p tcp --dport 80 -j ACCEPT&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;iptables -A INPUT -p tcp --syn --dport 443 -m connlimit --connlimit-above 60 -j DROP&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;iptables -A INPUT -p tcp --dport 443 -j ACCEPT&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;iptables -A INPUT -p tcp --dport 20000 -j ACCEPT&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;iptables -A INPUT -p tcp --dport 13307 -j ACCEPT&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;iptables -A INPUT -j REJECT --reject-with icmp-host-prohibited&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;iptables -A FORWARD -j REJECT --reject-with icmp-host-prohibited&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;iptables -L -n&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;/etc/init.d/iptables save&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
     </entry>
     <entry xml:lang="zh">
         <title>mysql 数据导出和导入</title>
@@ -1225,11 +1297,13 @@ https://github.com/comfyanonymous/ComfyUI&lt;/p&gt;
         <updated>2015-02-10T00:00:00+00:00</updated>
         
         <author>
-          <name>Unknown</name>
+          <name>Henry</name>
         </author>
         
         <link rel="alternate" type="text/html" href="https://yinheli.com/blog/2015/mysql-import-export/"/>
         <id>https://yinheli.com/blog/2015/mysql-import-export/</id>
+        
+        <summary type="html">mysqldump 压缩导出、gunzip 管道导入，以及一个 MySQL 全量备份脚本的写法。</summary>
         
         <content type="html" xml:base="https://yinheli.com/blog/2015/mysql-import-export/">&lt;p&gt;导出&lt;/p&gt;
 &lt;pre class=&quot;giallo&quot; style=&quot;color: #24292E; background-color: #FFFFFF;&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #6F42C1;&quot;&gt;mysqldump&lt;/span&gt;&lt;span style=&quot;color: #005CC5;&quot;&gt; -C -u&lt;/span&gt;&lt;span style=&quot;color: #032F62;&quot;&gt; root&lt;/span&gt;&lt;span style=&quot;color: #005CC5;&quot;&gt; --opt --flush-logs --quick&lt;/span&gt;&lt;span style=&quot;color: #032F62;&quot;&gt;  dbname&lt;/span&gt;&lt;span style=&quot;color: #D73A49;&quot;&gt; |&lt;/span&gt;&lt;span style=&quot;color: #6F42C1;&quot;&gt; gzip&lt;/span&gt;&lt;span style=&quot;color: #D73A49;&quot;&gt; &amp;gt;&lt;/span&gt;&lt;span style=&quot;color: #032F62;&quot;&gt; file.gz&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;pre class=&quot;giallo&quot; style=&quot;color: #24292E; background-color: #FFFFFF;&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;-C 使用压缩协议&lt;/span&gt;&lt;/span&gt;
@@ -1255,7 +1329,6 @@ https://github.com/comfyanonymous/ComfyUI&lt;/p&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #6A737D;&quot;&gt;#echo $ig&lt;/span&gt;&lt;/span&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span style=&quot;color: #6F42C1;&quot;&gt;mysqldump&lt;/span&gt;&lt;span style=&quot;color: #005CC5;&quot;&gt; -u&lt;/span&gt;&lt;span style=&quot;color: #032F62;&quot;&gt; root&lt;/span&gt;&lt;span style=&quot;color: #005CC5;&quot;&gt; --opt --flush-logs --quick&lt;/span&gt;&lt;span&gt; $ig $db&lt;/span&gt;&lt;span style=&quot;color: #D73A49;&quot;&gt; |&lt;/span&gt;&lt;span style=&quot;color: #6F42C1;&quot;&gt; gzip&lt;/span&gt;&lt;span style=&quot;color: #D73A49;&quot;&gt; &amp;gt;&lt;/span&gt;&lt;span&gt; $sql_file&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
-        
     </entry>
     <entry xml:lang="zh">
         <title>centos 6 安装 vmware tools 无法启动的问题</title>
@@ -1263,11 +1336,13 @@ https://github.com/comfyanonymous/ComfyUI&lt;/p&gt;
         <updated>2015-01-20T00:00:00+00:00</updated>
         
         <author>
-          <name>Unknown</name>
+          <name>Henry</name>
         </author>
         
         <link rel="alternate" type="text/html" href="https://yinheli.com/blog/2015/install-vmware-centos6-issue/"/>
         <id>https://yinheli.com/blog/2015/install-vmware-centos6-issue/</id>
+        
+        <summary type="html">centos 6 安装 vmware tools 无法启动的问题</summary>
         
         <content type="html" xml:base="https://yinheli.com/blog/2015/install-vmware-centos6-issue/">&lt;p&gt;错误信息&lt;/p&gt;
 &lt;pre class=&quot;giallo&quot; style=&quot;color: #24292E; background-color: #FFFFFF;&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;vmware-tools-thinprint start/running&lt;/span&gt;&lt;/span&gt;
@@ -1296,6 +1371,5 @@ https://github.com/comfyanonymous/ComfyUI&lt;/p&gt;
 &lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;   Guest operating system daemon:                          [确定]&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;问题解决&lt;/p&gt;
 </content>
-        
     </entry>
 </feed>

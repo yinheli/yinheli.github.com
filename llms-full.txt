@@ -1,0 +1,1753 @@
+# 码农 Henry — 文章全文
+
+> 本文件包含 https://yinheli.com 所有已发布文章的 Markdown 全文（中文 22 篇，英文 2 篇），供大语言模型检索与引用。
+
+# 中文文章
+
+---
+
+## 为了一个滚轮的手感，我让 Agent 去查论文
+
+- URL: https://yinheli.com/blog/2027/from-feel-to-paper/
+- Date: 2027-01-02
+- Language: zh-CN
+- Description: 别人让 Agent 每天写一篇「你可能不知道的事」；我没做那么系统的事，只是在做一个手机遥控小工具时，碰到了同一个问题。
+
+我经常躺在人体工学椅上，把电脑上的文字放大一点，这样躺着也能瞄到。看网页、翻历史消息的时候，我用自己写的一个小工具，把手机当滚轮和触控板用。也是那段时间，我发现慢速滚动时有一种细小的卡顿，不明显，但一留意就一直在那儿。
+
+我只知道它滑起来不对。问题出在哪，我不知道，也不知道这类问题该去查什么。
+
+后来我给它起名叫「落字」（Cursor Drop）。最早是为了解决晚上打字麻烦：我住的是小户型，晚上需要非常小声地说话；电脑上的语音输入法白天在很吵的环境里都挺好，晚上小声说话就不行了，戴上耳机也解决不了。我试了试手机，发现手机可以——手机上的语音输入法对手机这个设备有单独的优化，收音更好，识别率也更高。于是我想：能不能把手机上的输入，投送到电脑上去。之所以还用电脑，是因为它连着一块大屏幕，调试、看 Agent 的工作进展都方便。
+
+滚轮这事我自己想不明白。我让 Agent 先别改代码，去查论文。
+
+#### 直觉只能到这里
+
+第一版的滚轮惯性本来就在电脑端，不在手机上模拟。因为我知道网络延迟肯定不小，如果松手之后由手机每帧发指令让电脑继续滚，人一定能感觉到卡顿。
+
+我知道网络延迟是必然存在的。要让人感觉不到延迟，就得让手机和电脑配合——手机是客户端，电脑是它的服务器端。这个直觉不是从哪个算法推出来的。
+
+但光靠这个不够。慢速滚动那种细小的卡顿还在。我完全没听过 1€ Filter、Kalman、dead reckoning 这些名字，不知道有没有现成的解法。
+
+我只知道一件事：这种信号延迟、操作延迟的问题，肯定有大量的学者研究过，也肯定有大量的论文，或许可以从他们那里取经。
+
+#### 先让它去查
+
+我试着让 Agent 直接改，但它一上来就开始写代码，完全按照我的模糊指令在改。我看了一会儿，觉得不对劲：它没有自己的指导思想，只是一味按模糊指令改，永远也改不到理想目标。它也不会自己聪明到「这个方向可能有人写过论文，我去查一下」。
+
+所以我停掉它，说：这类问题，网络延时、信号处理，应该有很多研究，你先去查，看看能不能复用到这个项目里。
+
+Agent 查回来一份东西，把问题分成了几层：采样、传输抖动、状态估计、预测，还有交互时谁接管。还列了一批论文，其中最直接能用的是 1€ Filter：低速时滤得重一点，抹平抖动；高速时滤得轻一点，减少延迟。
+
+论文我只读了个大概。我没有时间研究更多细节，也不认为这些细节对这个项目有具体意义。我关心的是用起来顺不顺，客户端和服务端占多少资源；指标够低、体验符合预期就够了。算法只是我的辅助。
+
+那一下的感觉是：这个问题有人研究过，我不算在瞎摸。
+
+#### 方向对了，用起来还是不对
+
+Agent 开始按查到的方向改：把电脑端的输出帧率调高，按时间戳插值；手机端做自适应平滑。
+
+它把帧率调高、做信号补偿的时候，我认得出来这是往对的地方走。原理说不出，但心里有数。
+
+不过第一版里还留了一个「预测」的思路：如果网络包还没到，电脑端就先按速度往前外推一点，等包到了再校正。听起来合理，实际用起来，慢速往下滚的时候偶尔会感觉被往上回拨一下。我仔细看了手机操作，并没有往回拨，不是误触，是算法。
+
+最后我让它把这个「往外猜」去掉了，只按时间戳在真实样本之间插值，不预测。有点延迟能忍，往回拨不行，我选了前者。
+
+后来还有一个问题：想精确点一个位置、或者选一段文字时，光标会在很小幅度内疯狂抖动。一查，是速度估计把手指的小抖动累加成了高速，滤波跟着变轻、增益变大，把抖动放大了。改法是先低通速度，再按滤波后的速度去调整滤波和增益——低速多滤，高速少滤，也就是 1€ Filter 那个思路的真正用法。
+
+那篇论文我没有细看，参数也不是我算的。我干的活是描述现象——往回拨、细小的卡顿、疯狂抖动——再自己用一遍看对不对。
+
+我还是叫不出那些算法的名字。但哪里不对，我用一遍就知道：慢速有没有卡顿，精细操作抖不抖，有没有往回拨。
+
+#### 知道自己不知道之后
+
+最近看到一些用法：有人让 Agent 每天给自己写一篇文章，题材不限，讲一些「你可能不知道的事」；也有人让 Agent 翻自己的历史对话，诊断自己的知识盲区。我觉得这比让 Agent 多写几行代码有意思得多。
+
+人很难发现自己不知道什么。找论文这件事，我印象特别深：论文我实际上并不知道有哪些东西，但 Agent 会告诉我。那轮它给我的不只是一份论文，还有一张地图——这个问题叫什么、分几层、先读哪几篇。后来它还给我列过一份该补的知识。我还是只读大概，但至少知道了卡住的时候该往哪问。
+
+以前我以为学习就是把不知道变成知道。这次才发现，第一步是先承认自己不知道，再让 Agent 把这块列出来，然后试着往前走一点。提醒我的还是手感不对。
+
+我这次只是在一个具体的坑里问了一次。不过社区里那些做法让我看到，这件事可以更日常：不用等到卡住，定期让 Agent 翻翻我最近做过的事，或者在动手前先扫一遍盲区。下次再遇到说不清哪里不对的时候，我大概会先停一下，问一句；再往后，也可以把它变成习惯，定期让 Agent 告诉我，我不知道什么。
+
+还有一点：不能让 Agent 蛮干。它只按提示词做事，蛮干不一定能做到点上，做到点上可能全凭运气。
+
+算法我到今天也没弄懂。那个滚轮最后还是顺了。
+
+---
+
+## 职业，还是岗位
+
+- URL: https://yinheli.com/blog/2027/profession-or-job/
+- Date: 2027-01-01
+- Language: zh-CN
+- Description: 写在 AI 时代的一次自问：岗位是公司的一个位置，职业是自己投进去的方向。
+
+这篇文章是在手机上写的。我给自己写了一个小工具，把手机上的文字直接发到电脑上，不用坐到键盘前面。它不赚钱，没人要求我做，有这种需求的人大概只有很小一撮，也许主要就是我自己。
+
+做它的时候是快乐的。这篇文章想聊的，就是这一点快乐，和它在 AI 时代的位置。
+
+#### 职业和岗位，不是一回事
+
+这两年有个感觉越来越强：技术开发曾经被当作一种职业，现在越来越像一个岗位。
+
+中文里这两个词常常混着用，但我现在觉得它们不是一回事。
+
+岗位是组织里的一个位置：需要一个人来做这件事，把这件事交付掉。这里的「人」可以是人，也可以不是；可以是机械臂，可以是无人机，今天也可以是 AI。岗位关心的是事情有没有被做出来，不太关心做的人是谁。
+
+外卖骑手需要的就只是一个岗位：把外卖送到顾客手上。至于送的人是谁、这份工作有没有让他变得更会送外卖，不在这个岗位的考虑范围里。
+
+公司里的很多位置也是这样。一个需求，一个 ticket，一个 PR，公司需要的是「有人把它实现出来、交付掉」。这个位置不是为一个人的钻研准备的。
+
+职业是另一回事。一个人可以在这个方向上一直钻研下去，越做越深，收获也越来越多。收入可能很高，也可能很少；但在这个方向上，人是快乐、满足的。岗位给不了这个。
+
+#### 使绊子，是岗位的游戏规则
+
+我做过 tech leader，也认真 review 过不少人的代码。站到组织那一侧看过之后，会看得更清楚一点：这个位置上要有人坐着，这个人得把位置的成本赚回来。
+
+站到这一侧看，我也慢慢发现职场上长出了另一套东西。
+
+这一两年最难解释的一种感受，是提交一个 PR 之后的拉扯：逻辑没有错，实现也没有大问题，但是回来的意见会一条接一条——这个名字不好，那种写法更好，注释不够清晰。单看每一条都说得过去；合在一起，很难说清这个产品到底因此变好了多少。
+
+我不觉得这些人都是恶意的。有人是真心觉得该这么写；也有人是两样东西混在一起——觉得「这样才对」，同时希望自己的位置显得有价值。给别人使绊子，或者被别人使绊子，这几乎就是岗位的游戏规则。它不完全是坏人的问题。位置需要产出，产出不了，位置就没了。
+
+这种争论到最后往往跟「这个产品有没有变好」关系不大，跟「什么才算对」关系很大。而「什么才算对」的认定权，是职业才该守住的东西。落到岗位上，它就变成了「谁在这个位置上谁说了算」。
+
+#### 社会学里的职业，曾经有三样东西
+
+社会学给 profession 下过很多定义，有两个说法我印象很深。Everett Hughes 说，一个职业要有两样东西：一个是 license，执照，别人不能随便干这件事；一个是 mandate，使命，这个职业的人有资格定义什么才是对的做法。
+
+后来 Abbott 又说，职业之间其实是在争夺对问题的管辖权：什么问题归谁管，谁说了算。
+
+把这些说法放在一起，职业大概靠三样东西撑着：一套外人拿不到的知识，一道别人进不来的门槛，一份社会给的自主权——这件事怎么做，由我们自己判断，外行别插手。
+
+拿到这三样，代价是这个职业要对后果负责。
+
+现在再看这三样东西。先说知识：大模型把很多知识变成了免费可得的。门槛也在收缩，越来越难从外面走进来。剩下的自主权更接近岗位——活交给你，按要求交付。
+
+拿这套旧说法回头看，会发现我们这行最近确实掉了点东西。掉的东西里，最要紧的一样，是品味。
+
+#### 品味，是拿不走的那一样
+
+这是我最想说的一个词。
+
+听过一位教博弈论的人王珞的访谈，他大意说过：能被写下来、被编码的能力，AI 都能替代，真正拿不走的是一个人的品味、视角和历史感。当时觉得有点玄，这两年越来越觉得他说得对。
+
+品味是什么呢？它不是喝什么咖啡、懂不懂艺术的那种品味。它是没有规则可依的时候，人做出来的判断——知道这样做才对，知道这个方向值得做。对开发者来说，它是代码写得优美、简洁、逻辑清楚，也是把性能抠到极致。到了 AI 时代，它还是好的产品体验——用优雅、省资源的方式，解决长尾场景里某个人的具体需求；做出来那一下的快乐，也在里面。
+
+品味是主观的，但它不是任意的。它写不成一条条规则，可两个有品味的人站在同一个东西面前，大致会点同一个头。做得多了，标准会越来越准；同行会在意，也会认；你也会被他们改。
+
+性能也是个好例子。性能是能测量的，可什么才叫极致性能？牺牲一些可读性换 5%，还是保住可读性换 3%，谁说了算？数字只是其中一面，取舍是人定的。
+
+AI 时代还有一个反转，我觉得挺有意思。Agent 已经能读懂不那么直觉的代码，「可读性」作为效率上的硬约束其实在松动。这说明把代码写得好看、简洁、逻辑清晰，本来就不是为了让机器跑得通，是人的选择。以前它是「必须」，现在更像是「我要」。
+
+#### 那种快乐没有变
+
+以前遇到过太多次这种情况：一个算法卡住，一个环节走不通，或者一个难题摆在面前，一开始不知道从哪下手。然后沉进去，一个下午、一整天、甚至好几天，整个脑子都在那个问题里，最后把它解开了。那一下的快乐，很具体。
+
+Agent 时代，这种感觉换了一种形式：我有一个 idea，然后花一个下午、或者两三天，把它落地实现。那一下的快乐，本质上是一样的——都是 build 出来的快乐。
+
+不一样的是规模。以前几百行、几千行代码就能解决一个问题，现在一个问题可能要用几万、几十万行代码去解决，变成一个更大、更复杂的工程。细节不像从前那么重要了，重要的是「做成什么样才算对」。
+
+想清楚这件事，我才明白：我当年追的其实不是「写代码」。代码只是那个 build 冲动在这十几年里的样子。我追的是那个把想到的东西变成存在、从堵住到通透的过程。
+
+那些不会被取代的东西，大概就是：想 build 的那股劲，那一下快乐，还有做得多了、慢慢长出来的那点品味。
+
+#### 岗位是别人给的，职业是自己投进去的
+
+很多人，包括我自己，现在做这件事是浑浑噩噩的。倒不是懒。岗位本来就不要求人在里面活着。公司需要一个位置，社会需要一个位置；它不会顾及人的职业。
+
+位置是别人给的，可以被 AI 填，可以被任何一个能交付的人填。心思花在「证明自己配得上这个位置」，还是花在「这件事怎样才算对」，是两回事。
+
+如果你也写了差不多的年头，也做过一些角色，最近隐约觉得哪里不对，那我们问的可能是同一个问题：
+
+当不再有人要我做这件事，我还会想做哪一件？
+
+对我来说，答案已经露出来了一点：不是哪家公司给我的位置，是那个我推到「能用了」就会开心的东西，是那些只有我自己需要的工具。我愿意给它取一个合适的名字，写一段干净的逻辑，留一句让人看得懂的注释。
+
+这就是我理解的职业：标准是你自己定的，你也愿意为它签上名字。
+
+---
+
+## shell 脚本中的 `trap` 命令
+
+- URL: https://yinheli.com/blog/2024/trap/
+- Date: 2024-12-02
+- Language: zh-CN
+- Description: Shell 的 trap 命令像 defer/finally：捕获信号或 EXIT 事件，在脚本退出前完成清理、日志和错误处理。
+
+shell 脚本中有类似编程里的 defer, finally, register_shutdown_function 处理效果吗？有的，就是 `trap` 命令。
+
+#### 1. 什么是 `trap`？
+
+`trap` 是 Shell 提供的一个内置命令，用于捕获 UNIX 信号（Signals）或者特殊的运行时事件，并在触发时执行特定命令。它的基本用法如下：
+
+```bash
+trap 'commands' signals
+```
+
+- **`commands`**：在捕获指定信号或事件时执行的一段命令。
+- **`signals`**：触发 `commands` 执行的信号列表，可以是信号名称（如 `EXIT` 或 `INT`）或信号编号（如 `15` 或 `2`）。
+
+通过 `trap` 命令，我们可以在脚本运行的期间甚至退出时，优雅地完成清理、日志记录以及错误处理等任务。
+
+---
+
+#### 2. 常见信号与作用
+
+在 UNIX 系统中，信号是用于与进程通信的机制。下表列出了常见信号以及它们的作用：
+
+| 信号名称    | 信号编号 | 描述                                                   | 触发方式                       |
+|-------------|-----------|-------------------------------------------------------|--------------------------------|
+| `SIGHUP`    | `1`       | 挂起信号，通常在终端关闭时发送。                           | 关闭 SSH 会话或者挂起终端       |
+| `SIGINT`    | `2`       | 中断信号，一般由用户按下 `Ctrl+C` 产生。                  | 用户主动中断                  |
+| `SIGQUIT`   | `3`       | 退出信号，通常由用户按下 `Ctrl+\` 产生，用于生成调试 core dump。 | 强制退出                      |
+| `SIGTERM`   | `15`      | 终止信号，通常通过 `kill` 命令发送，表示希望优雅终止。      | 执行 `kill PID`            |
+| `SIGKILL`   | `9`       | 强制终止信号，无法被捕获，是一个直接杀死进程的信号。          | 执行 `kill -9 PID`        |
+| `SIGSTOP`   | `19`      | 暂停信号，无法被捕获或忽略，用于暂停进程。                   | 暂停的快捷方式               |
+| `EXIT`      | -         | 在脚本退出时触发（无论正常还是错误）。                      | 脚本执行完成或者使用 `exit` 语句|
+
+> 你可以通过 `kill -l` 查看当前系统支持的完整信号列表。
+
+---
+
+#### 3. 基本用法
+
+##### 示例 1：清理临时文件
+
+当脚本中需要执行一些中间操作时，可能会产生临时文件。如果用户中途中断脚本，这些临时文件可能会遗留在文件系统中。例如：
+
+```bash
+#!/bin/bash
+
+temp_file="/tmp/my_temp_file"
+trap "rm -f $temp_file; echo '临时文件已清理'" EXIT
+
+# 模拟创建临时文件并操作
+touch $temp_file
+echo "处理中..."
+sleep 5
+
+# 脚本结束后，自动触发清理
+echo "执行完成。"
+```
+
+运行后，无论脚本是成功执行还是中途退出（如被 `Ctrl+C` 中断），`trap` 都会捕获 `EXIT` 信号，执行清理命令 `rm -f $temp_file`。
+
+---
+
+##### 示例 2：捕获用户中断信号 (`SIGINT`)
+
+有时候我们希望让用户按下 `Ctrl+C` 时，脚本能优雅退出，而非直接中止。例如：
+
+```bash
+#!/bin/bash
+
+trap "echo '优雅退出中...'; cleanup; exit" SIGINT
+
+cleanup() {
+    echo "正在清理资源..."
+}
+
+echo "运行脚本，按 Ctrl+C 中断。"
+while true; do
+    sleep 1
+done
+```
+
+在脚本中，用户按下 `Ctrl+C` 会发送 `SIGINT` 信号。通过 `trap`，可以拦截该信号并优雅退出，同时完成清理操作。
+
+---
+
+##### 示例 3：错误处理 (`ERR` 信号)
+
+在 Shell 脚本中，如果某个命令失败，往往需要及时处理或终止脚本以避免影响后续操作。通过 `trap` 捕获 `ERR` 信号，可以实现全局错误处理：
+
+```bash
+#!/bin/bash
+set -e  # 任何命令失败时立即退出
+trap "echo '发生错误，终止脚本'; cleanup; exit 1" ERR
+
+cleanup() {
+    echo "清理完成。"
+}
+
+# 模拟正常命令
+echo "开始执行脚本..."
+ls /nonexistent_folder  # 强制触发错误
+echo "这条命令不会被执行。"
+```
+
+当某条命令（如 `ls /nonexistent_folder`）出错时，会触发 `ERR` 信号，调用 `cleanup` 函数清理资源并退出脚本。
+
+---
+
+#### 4. 高级用法
+
+##### 捕获多个信号
+
+你可以通过 `trap` 同时捕获多个信号，并为它们定义相同的行为：
+
+```bash
+trap "echo '收到信号，正在优雅退出...'; exit" SIGINT SIGTERM
+```
+
+无论是按下 `Ctrl+C`（触发 `SIGINT`）还是通过 `kill` 命令（触发 `SIGTERM`），都会执行同样的命令。
+
+---
+
+##### 忽略某些信号
+
+如果希望某些信号不影响脚本运行，可以让 `trap` 执行空操作：
+
+```bash
+trap "" SIGINT SIGTERM
+echo "信号被忽略，按 Ctrl+C 无法中断脚本。"
+while true; do
+    sleep 1
+done
+```
+
+需要注意的是，部分信号（例如 `SIGKILL` 和 `SIGSTOP`）无法被忽略或捕获。
+
+---
+
+##### 调试脚本流（`DEBUG` 信号）
+
+`trap` 的 `DEBUG` 信号使你可以在脚本执行每条命令之前插入调试信息，非常适用于调试复杂脚本。
+
+```bash
+trap 'echo "正在执行命令：$BASH_COMMAND"' DEBUG
+
+echo "执行第一步"
+ls /nonexistent_file # 触发错误
+echo "执行下一步"
+```
+
+当脚本运行时，每条命令（包括未定义的或出错的命令）都会在执行前打印到屏幕上，便于跟踪脚本行为。
+
+---
+
+##### 捕获函数的返回状态（`RETURN` 信号）
+
+当 Shell 函数返回时，可以通过捕获 `RETURN` 信号执行额外逻辑，例如记录函数的返回值或完成特定清理操作。
+
+```bash
+trap 'echo "函数返回了。"' RETURN
+
+test_function() {
+    echo "正在执行函数任务..."
+}
+test_function
+```
+
+---
+
+#### 5. 潜在问题与注意事项
+
+1. **部分信号无法捕获**：`SIGKILL` 和 `SIGSTOP` 是特殊信号，无法被 `trap` 捕获或阻止。这是 UNIX 系统的设计策略，无法绕过。
+
+2. **并发信号处理**：当多个信号几乎同时触发时，Shell 可能会按顺序依次处理它们，但这可能引发意外行为，建议测试关键脚本。
+
+3. **复杂命令需注意转义**：`trap` 中的命令如果包含 `$`、`"` 等特殊字符，可能需要正确转义。例如：
+   ```bash
+   trap 'echo "命令失败: $BASH_COMMAND"' ERR
+   ```
+
+---
+
+#### 6. 总结
+
+`trap` 是 Shell 脚本中功能强大且不可或缺的工具。无论是资源清理、安全退出、错误处理还是调试跟踪，它都能为我们的脚本带来极大的灵活性与可靠性。
+
+通过结合信号特性与实际需求，合理设计脚本中的信号处理逻辑，可以避免意外问题的发生，提升脚本的健壮性和安全性。
+
+---
+
+## web3 几个安全相关名词
+
+- URL: https://yinheli.com/blog/2024/web3-security-sss-tss-mpc-vss/
+- Date: 2024-06-19
+- Language: zh-CN
+- Description: 梳理 Web3 安全里的几个名词：Shamir 秘密共享（SSS）、门限签名（TSS）、多方计算（MPC）、可验证秘密共享（VSS）与多签（Multisig）。
+
+### Shamir's secret sharing (SSS)
+
+是一种基于多项式插值的秘密共享方案。它将秘密信息分割成多个部分，每个部分称为“秘密份额”。只有收集到足够数量的秘密份额，才能使用多项式插值方法还原原始秘密。
+
+**主要特点:**
+- **阈值方案:** 需要达到一定的阈值数量（k）的秘密份额才能恢复秘密。
+- **灵活:** 可以根据需要调整阈值数量，以控制恢复秘密的难易程度。
+- **安全:** 即使部分秘密份额丢失或泄露，也不会影响秘密的安全性。
+
+**区别:**
+- SSS 主要用于秘密信息的共享和恢复，重点在于保护秘密本身。
+- SSS 不涉及签名或验证的功能。
+### Threshold Signature Schemes (TSS)
+
+ 是一种分布式签名方案，它将签名权力分散到多个参与者中，需要满足一定的阈值条件才能生成有效的签名。
+
+**主要特点:**
+- **分布式签名:** 签名权力分散在多个参与者中，而不是集中在单个实体。
+- **阈值要求:** 需要达到一定的阈值数量的参与者才能生成有效的签名。
+- **安全:** 防止单个参与者控制签名权力，提高了签名方案的安全性。
+
+**区别:**
+- TSS 主要用于生成和验证签名，而不是秘密共享。
+- TSS 的重点在于控制签名权力，而不是保护秘密本身。
+### Multi-Party Computation (MPC)
+
+是一种允许多个参与者合作进行计算，而无需向彼此公开其私有输入信息的协议。
+
+**主要特点:**
+- **隐私保护:** 参与者可以进行联合计算，同时保护其私有输入信息的隐私。
+- **安全:** 即使一些参与者恶意行为，也不会影响计算结果的正确性。
+- **广泛应用:** 应用于多个领域，包括加密货币、隐私保护计算、安全多方计算等。
+
+**区别:**
+- MPC 的重点在于进行安全的联合计算，而不是秘密共享或签名。
+- MPC 适用于各种类型的计算，而不仅仅是秘密共享或签名。
+### Multi-Signature (Multisig)
+
+是一种需要多个签名才能完成交易的机制。它通常用于提高交易安全性，防止单个签名者的恶意行为。
+
+**主要特点:**
+- **多重签名要求:** 需要多个签名者签署才能完成交易。
+- **安全:** 提高了交易安全性，防止单个签名者控制交易。
+- **应用:** 常用于加密货币交易、数字资产管理等领域。
+
+**区别:**
+- Multisig 主要用于控制交易执行，而不是秘密共享或签名。
+- Multisig 的重点在于防止单个参与者控制交易，而不是保护秘密本身。
+### Verifiable Secret Sharing (VSS)
+
+是一种结合了秘密共享和可验证性特性的方案。它允许参与者验证他们收到的秘密份额是否正确，并确保秘密不会被恶意参与者篡改。
+
+**主要特点:**
+- **可验证性:** 参与者可以验证他们收到的秘密份额是否正确。
+- **容错性:** 即使部分参与者恶意行为，仍然可以恢复原始秘密。
+- **应用:** 常用于安全多方计算、分布式共识等领域。
+
+**区别:**
+- VSS 既包含秘密共享功能，也包含可验证性功能，两者相结合。
+- VSS 主要用于提高秘密共享方案的安全性，防止恶意行为。
+
+### Reference
+- https://en.wikipedia.org/wiki/Shamir%27s_secret_sharing
+- https://cryptonews.net/news/other/29241788/
+- https://en.wikipedia.org/wiki/Threshold_cryptosystem
+
+---
+
+## ucloud CDN 日志解析
+
+- URL: https://yinheli.com/blog/2024/ucloud-cdn-log-parser/
+- Date: 2024-04-20
+- Language: zh-CN
+- Description: 用 Rust 写一个 ucloud CDN 日志解析小工具，把日志转成 Parquet 后交给 DuckDB 或 ClickHouse 分析。
+
+前几天遇到 ucloud CDN 服务的带宽报警，而他们的后台对流量分析这块太弱了，于是看了下文档对照写了个[日志解析](https://github.com/yinheli/ucloud-cdn-log-parser)，主要是练手 rust，又有一年多没有做 rust 的项目了。
+
+这个工具只是简单的用正则对日志文件做了解析，具体的分析需要再配合其他工具处理，我这里比较推荐使用 duckdb 或者 clickhouse (local)。将数据解析转换为 parquet 后压缩率很高。
+
+顺便发现 duckdb 的 csv/tsv 数据导入 parquet 比 clickhouse 支持的更好，感觉数据类型的推理更智能。
+
+具体使用姿势参考项目的 [readme](https://github.com/yinheli/ucloud-cdn-log-parser?tab=readme-ov-file#usage) 。
+
+---
+
+## 用抢占式节点做视频转码
+
+- URL: https://yinheli.com/blog/2024/transcode-with-spot/
+- Date: 2024-04-01
+- Language: zh-CN
+- Description: 两千多万个视频转码，用阿里云 ACK 加抢占式 ECI 自建服务，把四十多万预算压到不到一万。
+
+最近有一批阿里云OSS存储的视频要做视频转码，量比较大，有2千多万个视频视频文件，平均时长 17s 左右。我们需要转出多个版本 & 水印这样转码时长就成倍增加，如果用阿里云的转码服务，叠加折扣券，预算下来要40多万，最后自己写了个服务，用 ACK + 抢占式 ECI，不到总花费不到一万，省了一大笔。
+
+
+推荐 ecs.hfc6.large 机型，起初用的 ecs.c6.large 后来发现 hfc6 不仅有 5%~7%左右性能提升，价格却还能节省 62% ，当然抢占式机型的价格是浮动的，不过短期内浮动不是很大。
+
+---
+
+## postgresql 大版本升级
+
+- URL: https://yinheli.com/blog/2023/postgresql-upgrade/
+- Date: 2023-12-22
+- Language: zh-CN
+- Description: 记录 Gitea 的 Helm 升级带来的 PostgreSQL 大版本升级：备份、initdb 与 pg_upgrade 步骤。
+
+gitea 的 helm 升级连带升级了 postgresql , postgresql 的大版本升级比较麻烦，这里记录下。
+
+- 首先把老的版本数据文件夹备份
+- 老的 bin 文件夹备份
+- 然后通过 `pg_upgrade` 来升级
+- 拷贝一个老的或者新的 pod 的 yaml 配置，并且设置为 root 用户启动，command 改为 `tail -f /dev/null`
+
+以上都做完，可以停掉老的服务，用以上备份的 k8s  pod yaml 改为新版本镜像，挂载老的数据盘，启动一个实例
+
+```bash
+# 创建 postgres 用户
+adduser --uid 1001 postgres
+
+# 老版本bin /bitnami/postgresql/oldbin
+# 老版本data /bitnami/postgresql/olddata
+
+mkdir /bitnami/postgresql/data
+
+su postgres
+
+# 初始化
+initdb -E UTF8 -U postgres -D /bitnami/postgresql/data
+
+# 升级
+pg_upgrade -b /bitnami/postgresql/oldbin -B /opt/bitnami/postgresql/bin -d /bitnami/postgresql/olddata -D /bitnami/postgresql/data
+```
+
+如果此前的老版本没有正常退出，报错
+```
+The source cluster was not shut down cleanly
+```
+
+可以用老的 bin 重新启动关闭一下，确保它是正常的退出，然后在尝试执行上面的升级操作
+
+```bash
+/bitnami/postgresql/oldbin/pg_ctl start -w -D /bitnami/postgresql/olddata
+/bitnami/postgresql/oldbin/pg_ctl stop -s -m fast -D /bitnami/postgresql/olddata
+```
+
+#### 参考资料
+
+- https://github.com/bitnami/charts/issues/8025
+
+---
+
+## 本地运行 loki 查询
+
+- URL: https://yinheli.com/blog/2023/loki-local/
+- Date: 2023-12-12
+- Language: zh-CN
+- Description: 本地用 Docker Compose 跑 Loki，配合 LogQL 临时分析 CDN 域名日志与趋势。
+
+loki 的 [LogQL](https://grafana.com/docs/loki/latest/query/) 使用体验还是很好的，一方面能过滤查询，另一方面还能看到日志的趋势。
+
+我的场景是要临时分析 CDN 的某个域名的日志
+
+#### 准备 docker compose 运行环境
+
+```bash
+vi loki.yaml
+```
+
+```yaml
+auth_enabled: false
+
+server:
+  http_listen_port: 3100
+  grpc_server_max_recv_msg_size: 41943040
+  grpc_server_max_send_msg_size: 41943040
+
+common:
+  path_prefix: /loki
+  storage:
+    filesystem:
+      chunks_directory: /loki/chunks
+      rules_directory: /loki/rules
+  replication_factor: 1
+  ring:
+    kvstore:
+      store: inmemory
+
+schema_config:
+  configs:
+    - from: 2020-10-24
+      store: boltdb-shipper
+      object_store: filesystem
+      schema: v11
+      index:
+        prefix: index_
+        period: 24h
+limits_config:
+  reject_old_samples: false
+  ingestion_rate_mb: 1024
+  per_stream_rate_limit: 512MB
+```
+
+```bash
+vi docker-compose.yaml
+```
+
+```yaml
+version: "3"
+
+services:
+  loki:
+    image: docker.mirrors.sjtug.sjtu.edu.cn/grafana/loki
+    user: root
+    volumes:
+      - /data/loki:/loki
+      - ./loki.yaml:/etc/loki/local-config.yaml
+    ports:
+      - "3100:3100"
+
+  grafana:
+    image: docker.mirrors.sjtug.sjtu.edu.cn/grafana/grafana
+    ports:
+      - "3000:3000"
+```
+
+#### 导入日志
+
+可以用 promtail 或者如果数据有自己的预处理需求，就直接写个脚本，我这里写的 python 脚本来处理
+
+```python
+import gzip
+import json
+import os
+
+import httpx
+
+# https://console.bce.baidu.com/cdn/#/cdn/customlog
+fields = 'remote_addr remote_ip remote_port jvip time_local scheme host format_time request status bytes_sent body_bytes_sent sent_http_content_length http_content_length request_time request_time_ms connection udf_hit http_range http_referer http_cookie http_user_agent http_x_forwarded_for ssl_protocol sent_http_content_type sent_http_content_range server_protocol http_accept log_level req_len url request_method uri http_ver log_timestamp_ms log_timestamp_s'.split(' ')
+
+def iter_log(batch=1000):
+    items = []
+    # list dir gzip iter all gz files
+    for file in sorted(os.listdir('.')):
+        if file.endswith('.gz'):
+            with gzip.open(file, 'rt') as f:
+                for line in f:
+                    line = line.strip()
+                    if not line:
+                        continue
+                    line = line.split('\t')
+                    if len(line) != len(fields):
+                        continue
+                    item = dict(zip(fields, line))
+                    items.append([str(int(item['log_timestamp_ms']) * 1000000), json.dumps(item, ensure_ascii=False)])
+                    if len(items) == batch:
+                        yield items
+                        items = []
+    if items:
+        yield items
+
+
+# https://grafana.com/docs/loki/latest/reference/api/
+for items in iter_log(batch=1000):
+    data = {
+        "streams": [
+            {
+                "stream": {
+                    "cdn": "baidu"
+                },
+                "values": items
+            }
+        ]
+    }
+    r = httpx.post('http://127.0.0.1:3100/loki/api/v1/push', json=data)
+    if r.status_code != 204:
+        print(r.status_code, r.text)
+```
+
+---
+
+## pytorch 镜像
+
+- URL: https://yinheli.com/blog/2023/pytorch-mirror/
+- Date: 2023-08-08
+- Language: zh-CN
+- Description: 从镜像站批量拷贝 PyTorch wheels 下载链接，配置 .pypirc 后用 twine 上传到 Nexus 私服。
+
+pytorch 仅有一个 wheels 下载站 https://download.pytorch.org/whl ,当然 pip 是可以识别 `find-links` 类型的，但是在国内的网络环境下，下载却非常慢，尝试用上海交大的镜像，能临时解决问题，不过我们要在项目中构建 Docker 镜像，还是用免费的 nexus 私服构建代理比较合适。
+
+而 nexus 私服的 pypi 只支持代理 pypi 的上游，不支持 `find-links` 规范，故曲线救国，先手动把 whl 包下载下来，再用 `twine` 上传/发布到私服。
+
+先到华中科大的[镜像站](https://mirror.sjtu.edu.cn/pytorch-wheels/cu118/?mirror_intel_list)下载需要的 whl 包 , 留意下载地址的那个参数，必传否则跳转到官方，可能机器学习大热华中科大的流量也是比较惊人吧。
+
+1. 在浏览器的 console 执行下面脚本，拷贝所有 linux 的发行包（按照你的需要调整） ```
+
+```js
+copy($$('a').map(it=>it.href).filter(it=>it.indexOf('linux')>0).join('\n'))
+```
+
+2. 配置 `~/.pypirc`
+
+```ini
+[distutils]
+index-servers =
+    nexus-torch-cu118
+
+[nexus-torch-cu118]
+repository = https://nexus-server/repository/pytorch-cu118/
+username = user
+password = pass
+```
+
+3. 安装好 `twine` ，挨个包执行上传/发布
+
+```bash
+twine upload --repository nexus-torch-cu118 torch-2.0.0+cu118-cp39-cp39-linux_x86_64.whl
+```
+
+4. 记得在 pypi group 里加上发布的那个 self-host 仓库
+
+---
+
+## nginx url decode issue
+
+- URL: https://yinheli.com/blog/2023/nginx-url-decode-issue/
+- Date: 2023-02-07
+- Language: zh-CN
+- Description: 升级 Bitbucket 后文件名带括号仍无法查看，最终用 nginx njs 模块和 auth_request 解决代理层 URL 解码问题。
+
+公司的 bitbucket 已使用多年，最近计划升级，主要期望解决 nextjs 项目中文件名带有括号时 bitbucket 无法在 web 端查看代码的问题，发现升级完成后问题依旧，而相同版本，本地实验环境则没有发现这个问题，突然想到是不是中间代理层的问题，直连后 bitbucket (tomcat) 服务后发现果然没有这个问题，没想到困扰了这么久的问题居然是 nginx 导致的……
+
+尝试了多种方式，包括 rewrite 等，`proxy_pass` 依旧转发的内容会先做 url decode，这导致了后端server无法处理，最后本想用 lua 来试试，不过代理网关那边是 `apt` 直接安装的 nginx，改为 openresty 改动还有点大，遂试试 apt 安装 [`nginx-module-njs`](https://nginx.org/en/docs/njs/install.html).
+
+修改 nginx.conf, 添加 `ngx_http_js_module` 加载
+
+```conf
+load_module /usr/lib/nginx/modules/ngx_http_js_module.so;
+```
+
+修改有关 bitbucket 段的反向代理配置，导入 git.js，用 auth_request 每次请求都执行 `/urlencode` 块 
+
+```conf
+js_import /etc/nginx/conf.d/git.js;
+js_set $plain_uri 'empty';
+
+location ^~ / {
+  # ...
+  auth_request /urlencode;
+  proxy_pass http://10.180.9.229:7990$plain_uri;
+}
+
+location /urlencode {
+  internal;
+  js_content git.urlencode;
+}
+```
+
+其中 `git.js` 如下
+
+> 这里没有用 `replaceAll` 是因为在 `njs` 中并不支持
+
+```js
+function urlencode(r){
+  let uri = r.variables.request_uri;
+  r.variables.plain_uri = uri.replace(/\[/g, '%5B').replace(/\]/g, '%5D');
+  r.return(200);
+}
+export default {urlencode};
+```
+
+---
+
+## kubernetes node shell plugin
+
+- URL: https://yinheli.com/blog/2023/k8s-node-shell/
+- Date: 2023-01-29
+- Language: zh-CN
+- Description: 把 Lens 的节点 shell 能力做成 kubectl 插件，用特权 Pod 进入 Kubernetes 节点排查问题。
+
+`kubectl exec` 可以进到 pod 容器内获取 shell，有时候需要 shell 到 node，而原生的 `kubectl debug` 虽然支持但是不支持特权模式，拿不到 root 权限，也不能用宿主机上的大部分工具，发现 `Lens` 上有这个功能，把核心的部分拷贝出来，做成脚本，作为 `kubectl` 插件。
+
+将 `kubectl-shell` 放到 `PATH` 即可， `kubectl shell <node-name>`
+
+```bash
+vi kubectl-shell
+```
+
+```bash
+#!/bin/bash
+set -e
+
+node=${1}
+nodeName=$(kubectl get node ${node} -o template --template='{{index .metadata.labels "kubernetes.io/hostname"}}') 
+nodeSelector='"nodeSelector": { "kubernetes.io/hostname": "'${nodeName:?}'" },'
+podName=node-shell-${node}
+
+kubectl run ${podName:?} --restart=Never -it --rm --timeout=5m --pod-running-timeout=5m --image overriden --overrides '
+{
+  "spec": {
+    "hostPID": true,
+    "hostNetwork": true,
+    '"${nodeSelector?}"'
+    "tolerations": [{
+        "operator": "Exists"
+    }],
+    "containers": [
+      {
+        "name": "shell",
+        "image": "alpine",
+        "command": [
+          "nsenter", "-t", "1", "-m", "-u", "-i", "-n",
+          "bash"
+        ],
+        "stdin": true,
+        "tty": true,
+        "securityContext": {
+          "privileged": true
+        }
+      }
+    ]
+  }
+}' --attach "$@"
+```
+
+原理：
+
+创建一个有特权模式的 pod，调度到对应的 node 上运行，然后 [`nsenter`](https://man7.org/linux/man-pages/man1/nsenter.1.html)  拿到 root shell
+
+
+P.S.
+
+发现已有社区相关[插件](https://github.com/kvaps/kubectl-node-shell)了，下次可以先去 [krew](https://krew.sigs.k8s.io/plugins/) 找一下 :)
+
+---
+
+## kaniko build cli
+
+- URL: https://yinheli.com/blog/2023/kaniko-build-cli/
+- Date: 2023-01-18
+- Language: zh-CN
+- Description: 用 Python click 写一个 kaniko-build CLI，在 k8s 集群里构建镜像，支持挂载 PV 和远程 Git 仓库。
+
+造了个 cli 工具，[kaniko-build](https://github.com/yinheli/kaniko-build) 用于在 k8s 集群中打包镜像。
+
+kaniko 是我们用的比较多的工具，包括 tekton 流水线上也在使用，如果在本地调试，此前要么是本地 docker build 要么就是几个 bash 脚本，构建环境和创建构建资源，这次把这些脚本整理了一下，写成 python 脚本，用 `click` 这个包很快就做成一个 cli 工具，而相关的 yaml 文件则使用模板渲染丢给 kubectl pipe，觉得清爽方便了很多。
+
+借助 kaniko 本身的能力，它除了可以支持挂载 pv ，使用本地 Dockerfile， 也支持远程包括 git， s3 等，具体请参考官方文档吧，我只用到 pv 挂载和 git 远程库两种场景，其他场景未做测试。
+
+### 相关资料
+- kaniko [https://github.com/GoogleContainerTools/kaniko](https://github.com/GoogleContainerTools/kaniko)
+
+---
+
+## 阿里云 k8s ingress xff 问题
+
+- URL: https://yinheli.com/blog/2023/aliyun-k8s-ingress-xff-issue/
+- Date: 2023-01-17
+- Language: zh-CN
+- Description: 排查阿里云 k8s ingress 拿不到真实客户端 IP 的问题，通过 nginx-ingress ConfigMap 修正 X-Forwarded-For 配置。
+
+在排查 IP 问题的时候发现记录的 IP 有明显问题，都是运营商或者机房的，感觉 xff 出问题了，修改 nginx-ingress 的 ConfigMap 解决，以下为推荐配置，请参考官方文档和业务情况适当调整
+```yaml
+generate-request-id: "true"
+use-forwarded-headers: "true"
+enable-real-ip: "true"
+proxy-real-ip-cidr: "0.0.0.0/0"
+proxy-add-original-uri-header: "true"
+compute-full-forwarded-for: "true"
+allow-backend-server-header: "true"
+enable-underscores-in-headers: "true"
+```
+
+默认的 ingress 对应的负载均衡器为安装时的固定规格，也可以参考 Annotation 配置，调整 nginx-lb 的 service，[调整规格](https://yinheli.com/blog/2023/aliyun-k8s-reduce-costs/)，计划方案，如 LCU 计费或包年包月计划等，如果波峰比较大，个人比较推荐 LCU 的计费模式，省钱的同时也能应对突增流量。
+
+#### 相关资料
+- [https://github.com/kubernetes/ingress-nginx](https://github.com/kubernetes/ingress-nginx)
+- [https://kubernetes.github.io/ingress-nginx/](https://kubernetes.github.io/ingress-nginx/)
+- [https://help.aliyun.com/document_detail/86531.html](https://help.aliyun.com/document_detail/86531.html)
+
+---
+
+## hello world, hello rust
+
+- URL: https://yinheli.com/blog/2023/hello-world-hello-rust/
+- Date: 2023-01-11
+- Language: zh-CN
+- Description: 博客从 Hugo 迁到 Zola，偏爱 Rust。
+
+blog 从 hugo 迁入 [zola](https://github.com/getzola/zola) 偏爱 rust。
+
+---
+
+## 阿里云 k8s 节约成本记录
+
+- URL: https://yinheli.com/blog/2023/aliyun-k8s-reduce-costs/
+- Date: 2023-01-11
+- Language: zh-CN
+- Description: 阿里云 ASK 集群降本实践：测试环境定时缩容、抢占式实例与 LCU 计费，该环境节省超过 70%。
+
+### 背景
+
+公司部分阿里云的项目逐步迁入阿里云的 K8S，由于业务场景需求，迁入版本为 ASK，ASK 是构建在 ECI 之上的，所以所有的工作负载，pod 实际上是对应 ECI 的一个容器，如没有明确指定配置或设定 `resource` 默认为 `2cpu,4G` 版本，并且按需付费。
+
+我们有 3 套环境，测试、 灰度和生产，开发环境则部署在公司办公室环境的本地虚拟服务器中。
+
+### 节省方案
+
+#### 测试环境
+
+- 无状态负载配置 `Cron HPA` 定时关闭（设置副本数为 `0`）（比如每天凌晨）
+- 优化 cpu & 内存配置，尽量使用抢占式实例，突发性能实例能能节省很多，超乎想象
+- 尽量使用内网负载均衡器，如果没有外部访问需求，应该创建 `ClusterIP` 的 service
+- 实用 `LCU` 计费的负载均衡器和 ingress
+
+#### 生产环境
+
+- 优化 cpu & 内存配置，避免浪费，更多副本可能比更高配的机器省钱，更能避免单点故障
+- 使用 `LCU` 计费的负载均衡器，包括 ingress。这比较适合流量峰谷比较明显的场景
+
+### 实际效果
+
+- 测试环境节省超过 70%
+- 生产环境待评估，预计超过 30%
+
+### 相关资料
+
+- [ECI 计费文档](https://help.aliyun.com/document_detail/154527.htm)
+- ECS [价格表](https://www.aliyun.com/price/product#/ecs/detail/vm)
+- 更多[注解说明](https://help.aliyun.com/document_detail/186939.html)， 如抢占式突发性能实例
+
+---
+
+## stable diffusion
+
+- URL: https://yinheli.com/blog/2023/learn-stable-diffusion/
+- Date: 2022-10-07
+- Language: zh-CN
+- Description: 从程序员角度学习 Stable Diffusion
+
+### 开始
+
+https://github.com/AUTOMATIC1111/stable-diffusion-webui
+https://github.com/comfyanonymous/ComfyUI
+
+### 入门学习（开发者角度）
+- huggingface 的公开课 https://github.com/huggingface/diffusion-models-class
+- 相对系统的总结了一些 sd-webui 的使用和基本概念 https://stable-diffusion-art.com/
+
+### 基础模型
+
+> https://huggingface.co/runwayml/stable-diffusion-v1-5
+
+- [v1-5-pruned-emaonly.ckpt](https://huggingface.co/runwayml/stable-diffusion-v1-5/resolve/main/v1-5-pruned-emaonly.ckpt) - 4.27GB, ema-only weight. uses less VRAM - suitable for inference
+  - 适合推理
+- [v1-5-pruned.ckpt](https://huggingface.co/runwayml/stable-diffusion-v1-5/resolve/main/v1-5-pruned.ckpt) - 7.7GB, ema+non-ema weights. uses more VRAM - suitable for fine-tuning
+  - 适合调优
+
+> 更推荐下载 `safetensors` 格式
+
+#### 更多模型
+
+- C站 https://civitai.com/
+- 哩布哩布 https://www.liblib.ai/
+
+---
+
+## Greenplum 入门
+
+- URL: https://yinheli.com/blog/2020/greenplum-get-starting/
+- Date: 2020-03-11
+- Language: zh-CN
+- Description: Greenplum 安装及基本概念入门
+
+Greenplum 数据库是 shared nothing 的分析型 MPP 数据库。近期由于老婆的项目组在使用，我也顺便了解学习下。记录下主要的流程步骤备忘。
+
+如果你参考我的文档，需要对 Greenplum 的架构有个大概的了解，官网和中文社区是个好去处。
+
+#### 环境准备
+
+资源有限，用 docker 来模拟多个服务器的情况，先准备 docker 环境。 我这里宿主机是 centos 7， 参考 docker 官方文档, 依次安装 docker 和 docker-composer。
+
+```bash
+# setup repository
+yum install -y yum-utils \
+  device-mapper-persistent-data \
+  lvm2
+
+yum-config-manager \
+    --add-repo \
+    https://download.docker.com/linux/centos/docker-ce.repo
+
+yum-config-manager --disable docker-ce-nightly
+
+yum install -y docker-ce docker-ce-cli containerd.io
+
+# start docker
+systemctl start docker
+
+# enable docker auto start
+systemctl enable docker
+
+# install docker-composer
+curl -L "https://github.com/docker/compose/releases/download/1.25.4/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+chmod +x /usr/local/bin/docker-compose
+
+# test docker and composer
+docker info
+docker-compose version
+```
+
+要模拟整个安装流程，因此只准备一个基础的镜像，仅安装必要的软件包。`Dockerfile` 如下：
+
+```dockerfile
+FROM centos:centos7
+
+RUN yum install -y wget
+
+# 够用阿里云的镜像，在国内，加速包下载
+# 安装基本的软件包，并支持 sshd 服务，greenplum 节点之间通讯需要
+RUN wget -O /etc/yum.repos.d/CentOS-Base.repo http://mirrors.aliyun.com/repo/Centos-7.repo && \
+    yum makecache  && \
+    yum install -y which bind-utils net-tools less wget curl zip unzip telnet lsof git && \
+    yum install -y passwd openssh-clients openssh-server ssh-keygen && \
+    ssh-keygen -t rsa -f /etc/ssh/ssh_host_rsa_key -N "" -q && \
+    ssh-keygen -t ecdsa -f /etc/ssh/ssh_host_ecdsa_key -N "" -q && \
+    ssh-keygen -t ed25519 -f /etc/ssh/ssh_host_ed25519_key -N "" -q && \
+    echo 'UseDNS no' >> /etc/ssh/sshd_config
+
+# 安装 greenplum 依赖包
+RUN yum install -y ed apr apr-util bzip2 krb5-devel libevent libyaml openssl iproute
+
+# 初始化用户和数据文件
+RUN useradd -m gpadmin
+RUN mkdir -p /data && chown -R gpadmin:gpadmin /data
+
+EXPOSE 22
+
+CMD ["/usr/sbin/sshd", "-D"]
+```
+
+build 基于 centos 7 的镜像，名为 `mygreenplum`，后面我们用到这个镜像。
+
+```bash
+docker build . -t mygreenplum
+```
+
+准备 `docker-compose.yaml`
+
+> 规划 1 个 master 节点，2 个 segment 节点，1 个 ETL 节点（用来做 ETL 任务）
+>
+> 节点命名参考官方命名习惯: mdw ( master 节点 )
+>
+> 另外注意，需要准备一个内存大一点的服务器，我的这里的试验机为 8G 内存
+
+```yaml
+version: "3"
+services:
+  master:
+    image: "mygreenplum"
+    hostname: "mdw"
+    container_name: "master"
+    ports:
+      - "2222:22"
+      - "5432:5432"
+    sysctls:
+    net.core.somaxconn: 1024
+    net.ipv4.tcp_syncookies: 0
+
+    volumes:
+      - .:/root/downloads
+    networks:
+      main:
+        aliases:
+          - "master"
+  segment01:
+    image: "mygreenplum"
+    hostname: "segment01"
+    container_name: "segment01"
+    volumes:
+      - .:/root/downloads
+    networks:
+      main:
+        aliases:
+          - "segment01"
+  segment02:
+    image: "mygreenplum"
+    hostname: "segment02"
+    container_name: "segment02"
+    volumes:
+      - .:/root/downloads
+    networks:
+      main:
+        aliases:
+          - "segment02"
+  segment03:
+    image: "mygreenplum"
+    hostname: "segment03"
+    container_name: "segment03"
+    volumes:
+      - .:/root/downloads
+    networks:
+      main:
+        aliases:
+          - "segment03"
+
+networks:
+  main:
+```
+
+github 下载 Greenplum 二进制安装包
+
+```
+wget https://github.com/greenplum-db/gpdb/releases/download/6.4.0/greenplum-db-6.4.0-rhel7-x86_64.rpm
+```
+
+启动服务
+
+```bash
+docker-composer up -d
+
+# 查看启动情况
+docker ps -a
+```
+
+#### 安装
+
+参考 [pivotal 上的安装指导](https://gpdb.docs.pivotal.io/6-4/install_guide/install_gpdb.html), 由于是在 docker 里，指导里的系统配置部分可以省略，实际生产环境建议遵循指导手册说明，以及相关参数的调优。
+
+进入 master 节点，初始化其 gpadmin 用户 ssh 密钥
+
+```bash
+docker exec -it master /bin/bash -c 'su - gpadmin'
+ssh-keygen
+cat ~/.ssh/id_rsa.pub
+```
+
+进入 其他节点，把 master 节点的 ssh 公钥写入 gpadmin 用户下
+
+```bash
+docker exec -it segment01 /bin/bash -c 'su - gpadmin'
+mkdir .ssh
+vi .ssh/authorized_keys
+chmod 700 .ssh && chmod 600 .ssh/authorized_keys
+```
+
+回到 master 节点，准备 greenplum-db 的安装
+
+```bash
+docker exec -it master /bin/bash
+# root 用户执行安装
+yum install -y downloads/greenplum-db-6.4.0-rhel7-x86_64.rpm
+chown -R gpadmin:gpadmin /usr/local/greenplum*
+
+# 切换到 gpadmin 修改 profile
+su - gpadmin
+mkdir -p /data/master
+vi ~/.bash_profile
+```
+
+```bash
+source /usr/local/greenplum-db/greenplum_path.sh
+export MASTER_DATA_DIRECTORY=/data/master/gpseg-1
+```
+
+```bash
+# 应用 profile
+source ~/.bash_prifile
+
+# 准备 hostfile_exkeys 将所有的 segment、etl 节点的 hostname 都写到里面
+vi hostfile_exkeys
+```
+
+```bash
+# 验证所有的节点都是可以连接的
+gpssh -f hostfile_exkeys -e 'uname -a'
+```
+
+进入其他节点，和 master 节点一样，安装 greenplum-db 的 rpm 包
+
+```bash
+docker exec -it segment01 /bin/bash
+yum install -y downloads/greenplum-db-6.4.0-rhel7-x86_64.rpm
+chown -R gpadmin:gpadmin /usr/local/greenplum*
+```
+
+#### 初始化
+
+#### 登录
+
+#### 测试导入数据
+
+参考资料：
+
+- Docker: https://docs.docker.com/install/
+- Greenplum: https://github.com/greenplum-db/gpdb & https://greenplum.org/
+- pivotal gpdp: https://gpdb.docs.pivotal.io/6-4/main/index.html
+
+---
+
+## GORM 自定义数据类型的处理
+
+- URL: https://yinheli.com/blog/2018/gorm-custom-type/
+- Date: 2018-05-17
+- Language: zh-CN
+- Description: GORM 自定义数据类型
+
+如果有自定的数据类型，关键是实现 sql 的序列和反序列化方法，即: `driver.Valuer` `sql.Scanner` 接口。
+
+例如有如下数据结构
+
+```go
+type StringArray []string
+
+type RecArticle struct {
+	Id     uint64 `gorm:"column:id" json:"Id,string"`
+	Tags   StringArray  `gorm:"column:tags" json:"tags"`
+	Cates  StringArray  `gorm:"column:cates" json:"cates"`
+}
+```
+
+实现上面的接口
+
+```go
+func (t StringArray) Value() (driver.Value, error) {
+	b, _ := json.Marshal(t)
+	return string(b), nil
+}
+
+func (t *StringArray) Scan(src interface{}) error {
+	if src != nil {
+		var v []string
+		json.Unmarshal(src.([]byte), &v)
+		*t = v
+	}
+	return nil
+}
+```
+
+如果对时间戳，json 都需要特定的处理
+
+add callbacks
+
+```go
+// ... init gorm
+DB, err = gorm.Open("mysql", "DSN")
+// ... handle error
+
+// add callbacks refer: http://gorm.io/docs/write_plugins.html
+DB.Callback().Create().After("gorm:update_time_stamp").Register("mark_timestamp_normal", markTimestampNormal)
+DB.Callback().Update().After("gorm:update_time_stamp").Register("mark_timestamp_normal", markTimestampNormal)
+// ....
+
+func markTimestampNormal(scope *gorm.Scope) {
+	if createdAtField, ok := scope.FieldByName("CreatedAt"); ok {
+		createdAtField.IsNormal = true
+	}
+
+	if updatedAtField, ok := scope.FieldByName("UpdatedAt"); ok {
+		updatedAtField.IsNormal = true
+	}
+}
+```
+
+alias
+
+```go
+// alias
+type Timestamp time.Time
+
+// UnmarshalParam echo api @see https://echo.labstack.com/guide/request
+func (t *Timestamp) UnmarshalParam(src string) error {
+	if src != "" {
+		m, err := strconv.ParseInt(src, 10, 64)
+		if err != nil {
+			return err
+		}
+
+		ts := time.Unix(0, m*int64(time.Millisecond))
+		*t = Timestamp(ts)
+	}
+	return nil
+}
+
+// MarshalJSON echo api json response
+func (t *Timestamp) MarshalJSON() ([]byte, error) {
+	if t != nil {
+		ts := time.Time(*t)
+		return []byte(fmt.Sprintf(`"%d"`, ts.UnixNano()/int64(time.Millisecond))), nil
+	}
+	return nil, nil
+}
+
+// for sql log, print readable format
+func (t Timestamp) String() string {
+	ts := time.Time(t)
+	return ts.Format(time.RFC3339)
+}
+
+// insert into database conversion
+func (t Timestamp) Value() (driver.Value, error) {
+	return time.Time(t), nil
+}
+
+// read from database conversion
+func (t *Timestamp) Scan(src interface{}) error {
+	if val, ok := src.(time.Time); ok {
+		*t = Timestamp(val)
+	}
+	return nil
+}
+```
+
+model
+
+```go
+type App struct {
+	Id        uint32     `json:"id,string"`
+	AppKey    string     `json:"appKey" validate:"required"`
+	AppSecret string     `json:"appSecret" validate:"required"`
+	AppName   string     `json:"appName" validate:"required"`
+	CreatedAt Timestamp  `json:"createdAt"`
+	UpdatedAt *Timestamp `json:"updatedAt"`
+}
+```
+
+Refer:
+
+- http://gorm.io/docs/write_plugins.html
+- https://github.com/jinzhu/gorm/issues/1236#issuecomment-389633747
+- https://echo.labstack.com/guide/request
+
+---
+
+## 远程初始化树莓派
+
+- URL: https://yinheli.com/blog/2017/raspberry-install-without-keyboard/
+- Date: 2017-09-06
+- Language: zh-CN
+- Description: 通过远程 WiFi 方式初始化树莓派
+
+没有键盘，显示器，只有 wifi 网络的情况下，启用 树莓派, 官方下载树莓派镜像，使用 Etcher 刷入 sd 卡
+
+在 sd 卡根目录创建空白 ssh 文件，标记启用 ssh
+
+找个 linux 服务器，挂载 sd 卡的 ext 分区，修改：`vi /etc/network/interfaces`
+
+```
+// ...
+
+// 添加
+allow-hotplug wlan0
+iface wlan0 inet dhcp
+    wpa-ssid "joy"
+    wpa-psk "xxxx" // 密码（明文）
+```
+
+`vi /etc/wpa_supplicant/wpa_supplicant.conf`
+
+```
+country=US
+ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
+update_config=1
+
+network={
+    ssid="joy"
+    psk="xxxx"
+}
+```
+
+配置 wifi 重连
+
+```
+cp /etc/ifplugd/action.d/ifupdown /etc/ifplugd/action.d/ifupdown.bak
+cp /etc/wpa_supplicant/ifupdown.sh /etc/ifplugd/action.d/ifupdown
+```
+
+---
+
+## iptables 笔记
+
+- URL: https://yinheli.com/blog/2015/iptables-notes/
+- Date: 2015-02-11
+- Language: zh-CN
+- Description: iptables 常用命令备忘：查看与清空规则、放行 SSH 建立连接的顺序，以及默认链策略设置。
+
+看看服务器都已经应用了哪些规则
+
+```
+iptables -L -n
+iptables -Z
+```
+
+清理掉全部的规则
+
+```
+iptables -F
+iptables -X
+```
+
+定义自己的规则
+
+> 特别小心, 如果没有开放 ssh 端口就把 INPUT 的全部 DROP, shell 就掉了.
+> 确保有一个 ssh 22 端口是开放的.
+> 另一个保险是确保 iptables 不是启动运行, 这样还可以通过管理后台执行服务器重启来挽救. 否则.... 你的懂的
+
+```
+iptables -I INPUT 1 -m state --state RELATED,ESTABLISHED -j ACCEPT
+
+# 各个链的规则
+iptables -P INPUT DROP
+iptables -P OUTPUT ACCEPT
+iptables -P FORWARD ACCEPT
+
+# 允许 ping
+iptables -A INPUT -p icmp -j ACCEPT
+# 允许回环地址
+iptables -A INPUT -i lo -j ACCEPT
+
+# ssh 端口记录日志
+iptables -A INPUT 1 -p tcp --dport 22 -m limit --limit 3/minute --limit-burst 8 -j LOG --log-prefix ssh-burst:
+
+# 10s 内, 超过5次请求, 抛弃
+iptables -A INPUT -p tcp --dport 22 -m state --state NEW -m recent --set
+iptables -A INPUT -p tcp --dport 22 -m state --state NEW -m recent --update --seconds 10 --hitcount 5 -j DROP
+iptables -A INPUT -p tcp --dport 22 -m state --state NEW -m recent --update --seconds 10 --hitcount 5 -j LOG --log-prefix ssh-conn-max-time:
+
+iptables -A INPUT -p tcp --dport 25000 -m state --state NEW -m recent --set
+iptables -A INPUT -p tcp --dport 25000 -m state --state NEW -m recent --update --seconds 10 --hitcount 10 -j DROP
+iptables -A INPUT -p tcp --dport 25000 -m state --state NEW -m recent --update --seconds 10 --hitcount 10 -j LOG --log-prefix app-conn-max-time:
+
+# 限制某些端口的最大连接数
+iptables -A INPUT -p tcp --syn --dport 22 -m connlimit --connlimit-above 5  -j DROP
+iptables -A INPUT -p tcp --syn --dport 25000 -m connlimit --connlimit-above 10 -j DROP
+
+# 开放的端口
+iptables -A INPUT -p tcp --dport 22 -j ACCEPT
+iptables -A INPUT -p tcp --dport 25000 -j ACCEPT
+iptables -A INPUT -p tcp --dport 20000 -j ACCEPT
+iptables -A INPUT -p tcp --dport 9100 -j ACCEPT
+
+# 这条规则用在INPUT链默没有DROP的情况, 作用与-P DROP相同, 当前面所有的规则都没匹配时, 自然落到这个 REJECT 上.
+iptables -A INPUT -j REJECT --reject-with icmp-host-prohibited
+iptables -A FORWARD -j REJECT --reject-with icmp-host-prohibited
+```
+
+删除某条记录
+
+方法 1, 把配置的那个 `A` 换成 `D`
+
+`iptables -L -n --line-numbers` 使用 `--line-numbers` 打印行, 然后删除行
+例如: `iptables -D INPUT 2`
+
+保存所有改动
+
+```
+/etc/init.d/iptables save
+```
+
+<!--more-->
+
+```
+# 完整应用脚本, 用于快速初始化服务器 iptables
+
+iptables -L -n
+
+iptables -P INPUT ACCEPT
+iptables -P OUTPUT ACCEPT
+iptables -P FORWARD ACCEPT
+
+iptables -F
+iptables -X
+iptables -Z
+
+iptables -A INPUT -p icmp -j ACCEPT
+iptables -A INPUT -i lo -j ACCEPT
+iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
+
+iptables -A INPUT 1 -p tcp --dport 22 -m limit --limit 3/minute --limit-burst 8 -j LOG --log-prefix ssh-burst:
+
+iptables -A INPUT -p tcp --dport 22 -m state --state NEW -m recent --set
+iptables -A INPUT -p tcp --dport 22 -m state --state NEW -m recent --update --seconds 10 --hitcount 5 -j DROP
+iptables -A INPUT -p tcp --dport 22 -m state --state NEW -m recent --update --seconds 10 --hitcount 5 -j LOG --log-prefix ssh-conn-max-times:
+
+iptables -A INPUT -p tcp --syn --dport 22 -m connlimit --connlimit-above 30  -j DROP
+iptables -A INPUT -p tcp --dport 22 -j ACCEPT
+
+iptables -P INPUT DROP
+iptables -P OUTPUT ACCEPT
+iptables -P FORWARD ACCEPT
+
+
+iptables -A INPUT -p tcp --dport 25000 -m state --state NEW -m recent --set
+iptables -A INPUT -p tcp --dport 25000 -m state --state NEW -m recent --update --seconds 10 --hitcount 10 -j DROP
+iptables -A INPUT -p tcp --dport 25000 -m state --state NEW -m recent --update --seconds 10 --hitcount 10 -j LOG --log-prefix app-conn-max-time:
+
+iptables -A INPUT -p tcp --syn --dport 25000 -m connlimit --connlimit-above 10 -j DROP
+iptables -A INPUT -p tcp --dport 25000 -j ACCEPT
+
+iptables -A INPUT -p tcp --syn --dport 80 -m connlimit --connlimit-above 60 -j DROP
+iptables -A INPUT -p tcp --dport 80 -j ACCEPT
+
+iptables -A INPUT -p tcp --syn --dport 443 -m connlimit --connlimit-above 60 -j DROP
+iptables -A INPUT -p tcp --dport 443 -j ACCEPT
+
+iptables -A INPUT -p tcp --dport 20000 -j ACCEPT
+iptables -A INPUT -p tcp --dport 13307 -j ACCEPT
+
+iptables -A INPUT -j REJECT --reject-with icmp-host-prohibited
+iptables -A FORWARD -j REJECT --reject-with icmp-host-prohibited
+
+iptables -L -n
+
+/etc/init.d/iptables save
+```
+
+---
+
+## mysql 数据导出和导入
+
+- URL: https://yinheli.com/blog/2015/mysql-import-export/
+- Date: 2015-02-10
+- Language: zh-CN
+- Description: mysqldump 压缩导出、gunzip 管道导入，以及一个 MySQL 全量备份脚本的写法。
+
+导出
+
+```bash
+mysqldump -C -u root --opt --flush-logs --quick  dbname | gzip > file.gz
+```
+
+```
+-C 使用压缩协议
+-u 用户名
+--opt Same as --add-drop-table, --add-locks, --create-options, 等, 其实默认是开启的
+```
+
+导入
+
+```bash
+gunzip <  file.tgz | mysql -u root -p "password" dbname
+```
+
+一个全量备份脚本
+
+```bash
+#!/bin/sh
+PATH=$PATH:$HOME/bin:/home/mysql/app/mysql/bin
+export PATH
+cd `dirname $0`
+db=hpos
+dd=`date +%Y_%m%d_%H%M`
+sql_file=db_backup_$dd.sql.gz
+ig=''
+
+# 忽略一些表
+for i in table_ignore_1 table_ignore_2
+do
+   ig=$ig' --ignore-table='$db.$i
+done
+
+#echo $ig
+mysqldump -u root --opt --flush-logs --quick $ig $db | gzip > $sql_file
+```
+
+---
+
+## centos 6 安装 vmware tools 无法启动的问题
+
+- URL: https://yinheli.com/blog/2015/install-vmware-centos6-issue/
+- Date: 2015-01-20
+- Language: zh-CN
+- Description: centos 6 安装 vmware tools 无法启动的问题
+
+错误信息
+
+```
+vmware-tools-thinprint start/running
+initctl: Job failed to start
+Unable to start services for VMware Tools
+```
+
+尝试安装 `fuse-libs`
+
+```
+yum install fuse-libs
+```
+
+手工启动
+
+```
+/etc/vmware-tools/services.sh restart
+```
+
+```
+Stopping VMware Tools services in the virtual machine:
+   Guest operating system daemon:                          [确定]
+   VMware User Agent (vmware-user):                        [确定]
+   Blocking file system:                                   [确定]
+   Unmounting HGFS shares:                                 [确定]
+   Guest filesystem driver:                                [确定]
+   VM communication interface socket family:               [确定]
+   VM communication interface:                             [确定]
+   Checking acpi hot plug                                  [确定]
+Starting VMware Tools services in the virtual machine:
+   Switching to guest configuration:                       [确定]
+   VMware Automatic Kmods:                                 [确定]
+   VM communication interface:                             [确定]
+   VM communication interface socket family:               [确定]
+   Guest filesystem driver:                                [确定]
+   Mounting HGFS shares:                                   [确定]
+   Blocking file system:                                   [确定]
+   Guest operating system daemon:                          [确定]
+```
+
+问题解决
+
+# English Articles
+
+---
+
+## The Scroll Wheel Felt Off, So I Made My Agent Go Read Papers
+
+- URL: https://yinheli.com/en/blog/2027/from-feel-to-paper/
+- Date: 2027-01-02
+- Language: en
+- Description: Some people have their Agent write them a daily piece on things they might not know. I wasn't that systematic—I just ran into the same question while building a little phone remote.
+
+I often lie back in my ergonomic chair and zoom in on whatever's on my computer screen so I can still see it from where I'm lying. That way I don't have to stare at the big monitor the whole time, and I can let my mind wander.
+
+When I'm reading a webpage or scrolling through old messages, I use a little tool I built to turn my phone into a scroll wheel and trackpad. That's around when I noticed a tiny stutter when scrolling slowly—barely there, but once I noticed it, it never went away.
+
+I only knew it felt wrong. I had no idea why, or where to even start looking.
+
+I ended up calling the tool Cursor Drop. I built it to solve a simple problem: typing at night is a pain. I live in a small apartment, so at night I have to speak really softly. The voice input on my computer works fine during the day, even in a noisy room, but at night, when I speak softly, it falls apart. Headphones didn't fix it either. I tried my phone, and it worked—the voice input on a phone is tuned for that device, with better pickup and better accuracy. So I thought: what if I could send input from my phone over to my computer? I still use the computer because it's hooked up to a big screen, which makes debugging and keeping tabs on my Agent a lot easier.
+
+I couldn't figure out the scroll wheel thing on my own. So I told my Agent to hold off on the code and go read some papers first.
+
+#### My gut only gets me so far
+
+The first version already handled scroll inertia on the computer, not on the phone. I knew network latency would be too noticeable: if the phone had to keep sending frame after frame to keep the page moving after I let go, you'd feel the stutter right away.
+
+I know network latency is unavoidable. If you want the delay to disappear, the phone and the computer have to work together—the phone is the client, and the computer is its server. That intuition didn't come from any algorithm.
+
+But that's as far as intuition gets me. The little stutter on slow scrolls was still there. I'd never heard of the 1€ Filter, Kalman, or dead reckoning, and I didn't know if there was an existing fix.
+
+I only knew one thing: problems like signal delay and input lag have definitely been studied by a lot of researchers, and there must be plenty of papers on them. Maybe I could learn something from their work.
+
+#### I made it go look first
+
+I first tried letting the Agent edit directly, but it started writing code right away, just following my vague instructions. After watching for a bit, something felt off: it had no guiding idea of its own. It was just changing things to match my fuzzy prompt, and that was never going to get me what I actually wanted. It also wasn't smart enough to think, "Maybe someone wrote a paper about this—let me go look."
+
+So I stopped it and said: problems like this—network latency, signal processing—have probably been studied a lot. Go look first, and see if any of it applies to this project.
+
+The Agent came back with a breakdown: sampling, transport jitter, state estimation, prediction, and who takes over during interaction. It also listed a pile of papers. The most directly useful one was the 1€ Filter: filter harder at low speeds to smooth out jitter, and lighter at high speeds to cut lag.
+
+I only skimmed the papers. I didn't have time to dig into the details, and I don't think those details mean much for this project. What I cared about was whether it felt good to use and how much the client and server were eating up; if the numbers were low and the experience was up to my expectations, that was enough. The algorithm is just a tool I lean on.
+
+What I felt at that moment was: someone had studied this. I wasn't just poking around in the dark.
+
+#### The direction was right, but it still felt wrong
+
+The Agent started down the path it found: raise the output frame rate on the computer, interpolate by timestamp, and add adaptive smoothing on the phone.
+
+When it raised the frame rate and added signal compensation, I could tell we were headed the right way. I couldn't explain the theory, but I knew it in my gut.
+
+But the first version still kept a "prediction" idea: if a network packet was late, the computer would guess a little ahead along the current velocity, then correct once the packet arrived. It sounded reasonable, but in practice, when I scrolled down slowly, every so often it felt like it bounced upward for a moment. I watched my hand on the phone—it wasn't moving back. It wasn't a stray touch. It was the algorithm.
+
+So I had it drop the guessing and only interpolate between two real samples by timestamp, with no prediction. A little latency I can live with; a backward bounce I can't. I chose the former.
+
+Then there was another problem: when I tried to click on something precisely or select a bit of text, the cursor would shake like crazy within a tiny range. We traced it to the speed estimate: tiny finger jitters were adding up to a high speed, which loosened the filtering and raised the gain, blowing up the jitter. The fix was to low-pass the speed first, then tune the filter and gain based on that filtered speed—more filtering at low speeds, less at high speeds. That's what the 1€ Filter idea was really supposed to do.
+
+I never read the paper closely, and I didn't calculate any parameters. My job was to describe what I saw—the bounce, the little stutters, the crazy shaking—and then try it myself and see if it felt right.
+
+I still can't name those algorithms. But I can tell when something's off after one pass: does slow scrolling stutter, does the cursor shake when I try to be precise, does it ever bounce backward?
+
+#### Once you know what you don't know
+
+Lately I've been seeing a few ways people use this: some have their Agent write them a daily essay about things "you might not know"; others have their Agent go through their past conversations and diagnose their blind spots. I think that's a lot more interesting than having an Agent write a few more lines of code.
+
+It's hard to notice what you don't know. That's why the paper search stuck with me: I had no idea what papers existed, but the Agent could tell me. What it gave me wasn't just a set of papers—it was a map: what this problem is called, how it breaks down, which papers to read first. Later it also put together a list of things I should brush up on. I still only skimmed it, but at least now I know where to ask when I get stuck.
+
+I used to think learning meant turning what you don't know into what you know. This time I realized the first step is admitting you don't know, then having the Agent lay that part out for you, and then trying to move forward a little. What tipped me off was still the feel of the thing.
+
+I only asked once, in one specific hole I'd fallen into. But seeing how other people do this made me realize it can be a more regular habit: instead of waiting to get stuck, have the Agent look over what I've been working on lately, or do a quick blind-spot pass before I start something new. Next time something feels off and I can't say why, I'll probably stop and ask first. And eventually, I can make it a habit—have the Agent regularly tell me what I don't know.
+
+One more thing: you can't just let an Agent thrash. It only does what your prompt tells it; thrashing away doesn't mean it'll hit the mark, and hitting the mark might just be dumb luck.
+
+I still don't understand the algorithm. But the scroll wheel finally feels right.
+
+---
+
+## Profession or Job?
+
+- URL: https://yinheli.com/en/blog/2027/profession-or-job/
+- Date: 2027-01-01
+- Language: en
+- Description: A question I'm asking myself in the AI era: a job is a seat a company fills; a profession is a direction you throw yourself into.
+
+I wrote this on my phone. I built myself a little tool that sends text straight from my phone to my computer, so I don't have to sit down at a keyboard. It doesn't make any money, nobody asked me to build it, and only a tiny handful of people need something like this, probably mostly me.
+
+Building it makes me happy. That happiness, and where it fits in the AI era, is what this post is about.
+
+#### A profession and a job aren't the same thing
+
+Lately I've had a growing feeling: software development used to be treated as a profession. These days it feels more and more like a job.
+
+In Chinese the two words often get used interchangeably, but I've come to believe they're not the same thing at all.
+
+A job is a seat in an organization: somebody needs to do this thing and deliver it. That somebody can be a person, but it doesn't have to be. It could be a robotic arm, a drone, or, these days, an AI. A job cares whether the work gets done. It doesn't much care who does it.
+
+A delivery driver's seat asks for exactly one thing: get the order to the customer. Who the driver is, and whether the work is making them any better at delivering, is none of the seat's concern.
+
+A lot of seats inside a company work the same way. A requirement, a ticket, a PR: what the company needs is for somebody to implement it and ship it. That seat wasn't designed for anyone to go deep on anything.
+
+A profession is something else. It's a direction you can keep digging into, going deeper and deeper, getting more out of it along the way. It can pay a lot, or very little. But along that direction, you're happy and fulfilled. A job can't give you that.
+
+#### Tripping each other up is just the rules of the game
+
+I've worked as a tech lead, and I've done my share of serious code reviews. Once you've been on the organization's side, you see things more clearly: the seat has to be filled, and whoever fills it has to earn back what the seat costs.
+
+Standing on that side, I also slowly noticed a whole other set of rules growing in the workplace.
+
+The feeling I've had the hardest time explaining these past couple of years is the tug-of-war that starts after you open a PR: the logic is fine, the implementation is basically fine, but the comments keep coming—this name is bad, that way of writing it is better, the code comments aren't clear enough. Each one sounds reasonable on its own. Together, it's hard to say how much better the product actually got.
+
+I don't think these people are all acting in bad faith. Some genuinely believe that's the right way to write it. Others have two things mixed together: believing "this is the right way" and wanting their own seat to look valuable. Tripping someone up, or getting tripped up yourself, is basically how the game is played. It isn't really a matter of bad people. A seat needs output. If it can't produce, it's gone.
+
+In the end, these arguments have little to do with whether the product got better, and a lot to do with what counts as right. The authority to decide what's right is exactly what a profession is supposed to keep for itself. Once it lands on a job, it turns into "whoever sits in that seat decides."
+
+#### In sociology, a profession used to rest on three things
+
+Sociologists have offered plenty of definitions of a profession. Two ideas stuck with me. Everett Hughes said a profession needs two things: a license, meaning other people don't simply get to do this work; and a mandate, meaning the people in this profession get to define what counts as doing it right.
+
+Later, Abbott argued that professions are really competing over jurisdiction: who gets to own a given problem, and who gets to decide.
+
+Put all that together, and a profession rests on three things: a body of knowledge outsiders can't get their hands on, a gate they can't get through, and a measure of autonomy granted by society—we decide how this work is done, and outsiders stay out of it.
+
+The price of those three things is that the profession answers for the consequences.
+
+Now look at those three things again. Start with knowledge: LLMs have made a lot of it free for anyone. The gate is closing too—it's getting harder to get in from the outside. And what autonomy is left looks a lot more like a job: here's the work, deliver it to spec.
+
+Look back at our field through that old lens, and you can see we've lost something lately. The most important thing we've lost is taste.
+
+#### Taste is the one thing you can't take away
+
+This is the word I've been wanting to get to.
+
+I once heard an interview with Wang Luo, who teaches game theory. The gist was: any skill that can be written down and encoded, AI can replace. What it can't take away is a person's taste, their perspective, and their sense of history. At the time I thought it sounded a little mystical. These past couple of years, I've come around to thinking he's right.
+
+So what is taste? Not the kind that's about which coffee you drink or whether you get art. It's the judgment you make when there's no rule to follow—knowing this is the right way to do it, knowing this direction is worth taking. For a developer, taste is clean, concise, logically clear code—and squeezing every last drop of performance out of it. In the AI era, it's still a good product experience—solving one specific person's specific need in some long-tail corner, elegantly and without burning resources. The joy of getting it built is part of that too.
+
+Taste is subjective, but it isn't arbitrary. You can't write it down as a list of rules, yet two people with taste can stand in front of the same piece of work and more or less nod at the same things. The more you do, the sharper your standards get. Your peers will care, and they'll give you credit. They'll also change you.
+
+Performance is a good example. You can measure it, but what counts as extreme performance? Would you trade some readability for 5% more speed, or keep the readability and take 3%? Who decides? The numbers are only half the story. The trade-off is a judgment call.
+
+In the AI era, there's a twist I find interesting. Agents can already read code that isn't especially intuitive, so readability as a hard efficiency constraint is loosening. That tells you writing code that's clean, concise, and logically clear was never really about getting the machine to run it. It was a human choice. It used to be a "have to." Now it's closer to an "I want to."
+
+#### The joy hasn't changed
+
+It's happened to me more times than I can count: an algorithm won't come together, one step won't cooperate, or some hard problem is sitting in front of you and you have no idea where to start. Then you sink into it—an afternoon, a whole day, sometimes several days—your whole brain occupied with that one problem, and then you solve it. The joy of that moment is very concrete.
+
+In the age of agents, the same feeling takes a different form: I have an idea, and then I spend an afternoon, or two or three days, making it real. The joy in that moment is essentially the same—the joy of building.
+
+What's different is the scale. A few hundred or a few thousand lines used to solve a problem. Now it might take tens or hundreds of thousands of lines, and the problem turns into a bigger, more complex engineering effort. The details matter less than they used to. What matters is knowing what "right" looks like.
+
+Once I'd thought it through, I understood something: what I was chasing all those years wasn't "writing code." Code was just the shape the urge to build took for me over the past dozen years or so. What I was chasing was the process of taking something you can imagine and making it exist—the path from stuck to clear.
+
+The things that won't get replaced are, I think, the urge to build, the joy in that moment, and the bit of taste that slowly grows out of doing the work again and again.
+
+#### A job is handed to you; a profession is something you throw yourself into
+
+A lot of people, myself included, are going through the motions in this work. It's not laziness. A job never asked you to be alive inside it. The company needs the seat filled. Society needs the seat filled. Neither cares about your profession.
+
+The seat is given to you. It can be filled by AI. It can be filled by anyone who can deliver. Spending your energy proving you deserve the seat, or spending it on what counts as doing this right—those are two different things.
+
+If you've been writing code for about as many years, if you've worn a title or two, and lately you have that vague feeling that something's off—then we're probably asking the same question:
+
+When nobody asks me to do this anymore, what will I still want to do?
+
+For me, the answer has started to show through: not the seat some company gave me, but the thing I'm happy to keep pushing until it's usable, the tools that only I need. I'm happy to give it a proper name, write a clean bit of logic, and leave a comment a person can actually understand.
+
+That, to me, is what a profession is: the standard is yours, and you're willing to put your name on it.

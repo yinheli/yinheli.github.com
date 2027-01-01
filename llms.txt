@@ -1,0 +1,56 @@
+# 码农 Henry
+
+> Henry 的个人博客：敲代码，做产品，想些有的没的。内容以第一手工程实践为主，覆盖 Rust、开源产品、Kubernetes、云成本优化、数据库与日常开发，也有职业与生活随笔。
+
+本站以中文为主，部分文章提供英文版本。作者：Henry（码农 Henry），Software Engineer，热爱 Rust，做开源产品也做交付系统。
+
+## 核心页面
+
+- [关于 Henry](https://yinheli.com/about/): 作者简介、关注方向与联系方式。
+- [作品集](https://yinheli.com/portfolio/): 开源产品与交付项目一览，包括 Cursor Drop、kungfu、wgx、PropEase 等。
+- [手记](https://yinheli.com/blog/): 全部文章列表与年份归档。
+- [English](https://yinheli.com/en/): English version of the site.
+- [About Henry (English)](https://yinheli.com/en/about/): 英文作者简介。
+- [Portfolio (English)](https://yinheli.com/en/portfolio/): 英文作品集。
+- [Writing (English)](https://yinheli.com/en/blog/): English articles list.
+- [Atom feed (中文)](https://yinheli.com/atom.xml): 中文文章订阅源。
+- [Atom feed (English)](https://yinheli.com/en/atom.xml): English posts feed.
+
+## 作者链接
+
+- GitHub: https://github.com/yinheli
+- X: https://x.com/yinheli
+
+## 文章（中文）
+
+- [为了一个滚轮的手感，我让 Agent 去查论文](https://yinheli.com/blog/2027/from-feel-to-paper/): 别人让 Agent 每天写一篇「你可能不知道的事」；我没做那么系统的事，只是在做一个手机遥控小工具时，碰到了同一个问题。 (2027-01-02)
+- [职业，还是岗位](https://yinheli.com/blog/2027/profession-or-job/): 写在 AI 时代的一次自问：岗位是公司的一个位置，职业是自己投进去的方向。 (2027-01-01)
+- [shell 脚本中的 `trap` 命令](https://yinheli.com/blog/2024/trap/): Shell 的 trap 命令像 defer/finally：捕获信号或 EXIT 事件，在脚本退出前完成清理、日志和错误处理。 (2024-12-02)
+- [web3 几个安全相关名词](https://yinheli.com/blog/2024/web3-security-sss-tss-mpc-vss/): 梳理 Web3 安全里的几个名词：Shamir 秘密共享（SSS）、门限签名（TSS）、多方计算（MPC）、可验证秘密共享（VSS）与多签（Multisig）。 (2024-06-19)
+- [ucloud CDN 日志解析](https://yinheli.com/blog/2024/ucloud-cdn-log-parser/): 用 Rust 写一个 ucloud CDN 日志解析小工具，把日志转成 Parquet 后交给 DuckDB 或 ClickHouse 分析。 (2024-04-20)
+- [用抢占式节点做视频转码](https://yinheli.com/blog/2024/transcode-with-spot/): 两千多万个视频转码，用阿里云 ACK 加抢占式 ECI 自建服务，把四十多万预算压到不到一万。 (2024-04-01)
+- [postgresql 大版本升级](https://yinheli.com/blog/2023/postgresql-upgrade/): 记录 Gitea 的 Helm 升级带来的 PostgreSQL 大版本升级：备份、initdb 与 pg_upgrade 步骤。 (2023-12-22)
+- [本地运行 loki 查询](https://yinheli.com/blog/2023/loki-local/): 本地用 Docker Compose 跑 Loki，配合 LogQL 临时分析 CDN 域名日志与趋势。 (2023-12-12)
+- [pytorch 镜像](https://yinheli.com/blog/2023/pytorch-mirror/): 从镜像站批量拷贝 PyTorch wheels 下载链接，配置 .pypirc 后用 twine 上传到 Nexus 私服。 (2023-08-08)
+- [nginx url decode issue](https://yinheli.com/blog/2023/nginx-url-decode-issue/): 升级 Bitbucket 后文件名带括号仍无法查看，最终用 nginx njs 模块和 auth_request 解决代理层 URL 解码问题。 (2023-02-07)
+- [kubernetes node shell plugin](https://yinheli.com/blog/2023/k8s-node-shell/): 把 Lens 的节点 shell 能力做成 kubectl 插件，用特权 Pod 进入 Kubernetes 节点排查问题。 (2023-01-29)
+- [kaniko build cli](https://yinheli.com/blog/2023/kaniko-build-cli/): 用 Python click 写一个 kaniko-build CLI，在 k8s 集群里构建镜像，支持挂载 PV 和远程 Git 仓库。 (2023-01-18)
+- [阿里云 k8s ingress xff 问题](https://yinheli.com/blog/2023/aliyun-k8s-ingress-xff-issue/): 排查阿里云 k8s ingress 拿不到真实客户端 IP 的问题，通过 nginx-ingress ConfigMap 修正 X-Forwarded-For 配置。 (2023-01-17)
+- [hello world, hello rust](https://yinheli.com/blog/2023/hello-world-hello-rust/): 博客从 Hugo 迁到 Zola，偏爱 Rust。 (2023-01-11)
+- [阿里云 k8s 节约成本记录](https://yinheli.com/blog/2023/aliyun-k8s-reduce-costs/): 阿里云 ASK 集群降本实践：测试环境定时缩容、抢占式实例与 LCU 计费，该环境节省超过 70%。 (2023-01-11)
+- [stable diffusion](https://yinheli.com/blog/2023/learn-stable-diffusion/): 从程序员角度学习 Stable Diffusion (2022-10-07)
+- [Greenplum 入门](https://yinheli.com/blog/2020/greenplum-get-starting/): Greenplum 安装及基本概念入门 (2020-03-11)
+- [GORM 自定义数据类型的处理](https://yinheli.com/blog/2018/gorm-custom-type/): GORM 自定义数据类型 (2018-05-17)
+- [远程初始化树莓派](https://yinheli.com/blog/2017/raspberry-install-without-keyboard/): 通过远程 WiFi 方式初始化树莓派 (2017-09-06)
+- [iptables 笔记](https://yinheli.com/blog/2015/iptables-notes/): iptables 常用命令备忘：查看与清空规则、放行 SSH 建立连接的顺序，以及默认链策略设置。 (2015-02-11)
+- [mysql 数据导出和导入](https://yinheli.com/blog/2015/mysql-import-export/): mysqldump 压缩导出、gunzip 管道导入，以及一个 MySQL 全量备份脚本的写法。 (2015-02-10)
+- [centos 6 安装 vmware tools 无法启动的问题](https://yinheli.com/blog/2015/install-vmware-centos6-issue/): centos 6 安装 vmware tools 无法启动的问题 (2015-01-20)
+
+## Articles (English)
+
+- [The Scroll Wheel Felt Off, So I Made My Agent Go Read Papers](https://yinheli.com/en/blog/2027/from-feel-to-paper/): Some people have their Agent write them a daily piece on things they might not know. I wasn't that systematic—I just ran into the same question while building a little phone remote. (2027-01-02)
+- [Profession or Job?](https://yinheli.com/en/blog/2027/profession-or-job/): A question I'm asking myself in the AI era: a job is a seat a company fills; a profession is a direction you throw yourself into. (2027-01-01)
+
+## 全文索引
+
+- [llms-full.txt](https://yinheli.com/llms-full.txt): 所有已发布文章的 Markdown 全文合集，适合需要完整上下文的检索与引用。
