@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f4ee">
+  <script>
+    document.documentElement.classList.add('js');
+    window.addEventListener('load',function(){if(!window.__workbenchReady)document.documentElement.classList.remove('js')},{once:true});
+  </script>
+  <title>The Scroll Wheel Felt Off, So I Made My Agent Go Read Papers · 码农 Henry</title>
+  <meta name="description" content="Code, products, and all sorts of stray thoughts.">
+  <meta property="og:title" content="码农 Henry">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yinheli.com/en/blog/2027/from-feel-to-paper/">
+  <meta property="og:site_name" content="码农 Henry">
+  <meta property="og:image" content="https://yinheli.com/img/avatar.jpg">
+  <link rel="icon" type="image/png" href="https://yinheli.com/img/fav.png">
+  <link rel="apple-touch-icon" href="https://yinheli.com/img/fav.png">
+  <link rel="alternate" type="application/atom+xml" href="https://yinheli.com/atom.xml">
+  <link rel="stylesheet" href="https://yinheli.com/workbench.css?h=43940818476c21ffd2db">
+  
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+
+
+
+
+  
+  
+  
+
+
+
+
+
+  
+
+
+
+
+
+  
+
+
+<header class="topnav">
+  <div class="wrap navrow">
+    <a class="logo" href="/en/"><img class="avatar" src="https://yinheli.com/img/avatar.jpg" alt="" width="36" height="36">码农 Henry</a>
+    <div class="navright">
+      <nav aria-label="Primary">
+        <a href="https://yinheli.com/en/portfolio/"><svg class="nav-ico ico-grid" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.2" y="2.2" width="4.8" height="4.8" rx="1.4"/><rect x="9" y="2.2" width="4.8" height="4.8" rx="1.4"/><rect x="2.2" y="9" width="4.8" height="4.8" rx="1.4"/><rect x="9" y="9" width="4.8" height="4.8" rx="1.4"/></svg>Portfolio</a>
+        <a href="https://yinheli.com/en/blog/" class="here"><svg class="nav-ico ico-pen" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13l.6-2.8L10.8 3a1.4 1.4 0 0 1 2 0l.2.2a1.4 1.4 0 0 1 0 2L5.8 12.4 3 13z"/><path d="M9.8 4l2.2 2.2"/></svg>Writing</a>
+        <a href="https://yinheli.com/en/about/"><svg class="nav-ico ico-user" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.2" r="2.6"/><path d="M2.8 13.6c.6-2.4 2.7-3.8 5.2-3.8s4.6 1.4 5.2 3.8"/></svg>About</a>
+      </nav>
+      <div class="nav-meta">
+        <a class="lang-link" href="https://yinheli.com/blog/2027/from-feel-to-paper/" aria-label="切换到中文"><svg class="nav-ico ico-globe" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M1.8 8h12.4M8 1.8c1.8 1.7 2.8 3.9 2.8 6.2s-1 4.5-2.8 6.2M8 1.8C6.2 3.5 5.2 5.7 5.2 8s1 4.5 2.8 6.2"/></svg>中文</a>
+        <a class="gh-link" href="https://github.com/yinheli" target="_blank" rel="noopener" aria-label="GitHub"><svg class="nav-ico ico-gh" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span class="meta-label">GitHub</span></a>
+        <details class="mobile-menu">
+          <summary aria-label="Menu"><span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span></summary>
+          <div class="menu-panel">
+            <a href="/en/">Home</a>
+            <a href="https://yinheli.com/en/portfolio/">Portfolio</a>
+            <a class="here" href="https://yinheli.com/en/blog/">Writing</a>
+            <a href="https://yinheli.com/en/about/">About</a>
+            <a class="menu-gh" href="https://github.com/yinheli" target="_blank" rel="noopener"><svg class="nav-ico ico-gh" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+
+<div class="post-wrap with-toc">
+  
+  <nav class="toc-side" aria-label="Contents">
+    <p class="toc-title">Contents</p>
+    <ol>
+      
+      <li>
+        <a href="#my-gut-only-gets-me-so-far">My gut only gets me so far</a>
+        
+      </li>
+      
+      <li>
+        <a href="#i-made-it-go-look-first">I made it go look first</a>
+        
+      </li>
+      
+      <li>
+        <a href="#the-direction-was-right-but-it-still-felt-wrong">The direction was right, but it still felt wrong</a>
+        
+      </li>
+      
+      <li>
+        <a href="#once-you-know-what-you-don-t-know">Once you know what you don&#39;t know</a>
+        
+      </li>
+      
+    </ol>
+  </nav>
+  
+  <article class="prose">
+    <h1>The Scroll Wheel Felt Off, So I Made My Agent Go Read Papers</h1>
+    <div class="meta">
+      <span>2027-01-02</span>
+      <span>6 min</span>
+      <span class="meta-tags"><a href="https://yinheli.com/en/tags/thinking/">#thinking</a><a href="https://yinheli.com/en/tags/ai/">#ai</a><a href="https://yinheli.com/en/tags/product/">#product</a></span>
+    </div>
+    
+    <details class="toc-mobile">
+      <summary>Contents</summary>
+      <ol>
+        
+        <li>
+          <a href="#my-gut-only-gets-me-so-far">My gut only gets me so far</a>
+          
+        </li>
+        
+        <li>
+          <a href="#i-made-it-go-look-first">I made it go look first</a>
+          
+        </li>
+        
+        <li>
+          <a href="#the-direction-was-right-but-it-still-felt-wrong">The direction was right, but it still felt wrong</a>
+          
+        </li>
+        
+        <li>
+          <a href="#once-you-know-what-you-don-t-know">Once you know what you don&#39;t know</a>
+          
+        </li>
+        
+      </ol>
+    </details>
+    
+    <p>I often lie back in my ergonomic chair and zoom in on whatever's on my computer screen so I can still see it from where I'm lying. That way I don't have to stare at the big monitor the whole time, and I can let my mind wander.</p>
+<p>When I'm reading a webpage or scrolling through old messages, I use a little tool I built to turn my phone into a scroll wheel and trackpad. That's around when I noticed a tiny stutter when scrolling slowly—barely there, but once I noticed it, it never went away.</p>
+<p>I only knew it felt wrong. I had no idea why, or where to even start looking.</p>
+<p>I ended up calling the tool Cursor Drop. I built it to solve a simple problem: typing at night is a pain. I live in a small apartment, so at night I have to speak really softly. The voice input on my computer works fine during the day, even in a noisy room, but at night, when I speak softly, it falls apart. Headphones didn't fix it either. I tried my phone, and it worked—the voice input on a phone is tuned for that device, with better pickup and better accuracy. So I thought: what if I could send input from my phone over to my computer? I still use the computer because it's hooked up to a big screen, which makes debugging and keeping tabs on my Agent a lot easier.</p>
+<p>I couldn't figure out the scroll wheel thing on my own. So I told my Agent to hold off on the code and go read some papers first.</p>
+<h2 id="my-gut-only-gets-me-so-far">My gut only gets me so far</h2>
+<p>The first version already handled scroll inertia on the computer, not on the phone. I knew network latency would be too noticeable: if the phone had to keep sending frame after frame to keep the page moving after I let go, you'd feel the stutter right away.</p>
+<p>I know network latency is unavoidable. If you want the delay to disappear, the phone and the computer have to work together—the phone is the client, and the computer is its server. That intuition didn't come from any algorithm.</p>
+<p>But that's as far as intuition gets me. The little stutter on slow scrolls was still there. I'd never heard of the 1€ Filter, Kalman, or dead reckoning, and I didn't know if there was an existing fix.</p>
+<p>I only knew one thing: problems like signal delay and input lag have definitely been studied by a lot of researchers, and there must be plenty of papers on them. Maybe I could learn something from their work.</p>
+<h2 id="i-made-it-go-look-first">I made it go look first</h2>
+<p>I first tried letting the Agent edit directly, but it started writing code right away, just following my vague instructions. After watching for a bit, something felt off: it had no guiding idea of its own. It was just changing things to match my fuzzy prompt, and that was never going to get me what I actually wanted. It also wasn't smart enough to think, "Maybe someone wrote a paper about this—let me go look."</p>
+<p>So I stopped it and said: problems like this—network latency, signal processing—have probably been studied a lot. Go look first, and see if any of it applies to this project.</p>
+<p>The Agent came back with a breakdown: sampling, transport jitter, state estimation, prediction, and who takes over during interaction. It also listed a pile of papers. The most directly useful one was the 1€ Filter: filter harder at low speeds to smooth out jitter, and lighter at high speeds to cut lag.</p>
+<p>I only skimmed the papers. I didn't have time to dig into the details, and I don't think those details mean much for this project. What I cared about was whether it felt good to use and how much the client and server were eating up; if the numbers were low and the experience was up to my expectations, that was enough. The algorithm is just a tool I lean on.</p>
+<p>What I felt at that moment was: someone had studied this. I wasn't just poking around in the dark.</p>
+<h2 id="the-direction-was-right-but-it-still-felt-wrong">The direction was right, but it still felt wrong</h2>
+<p>The Agent started down the path it found: raise the output frame rate on the computer, interpolate by timestamp, and add adaptive smoothing on the phone.</p>
+<p>When it raised the frame rate and added signal compensation, I could tell we were headed the right way. I couldn't explain the theory, but I knew it in my gut.</p>
+<p>But the first version still kept a "prediction" idea: if a network packet was late, the computer would guess a little ahead along the current velocity, then correct once the packet arrived. It sounded reasonable, but in practice, when I scrolled down slowly, every so often it felt like it bounced upward for a moment. I watched my hand on the phone—it wasn't moving back. It wasn't a stray touch. It was the algorithm.</p>
+<p>So I had it drop the guessing and only interpolate between two real samples by timestamp, with no prediction. A little latency I can live with; a backward bounce I can't. I chose the former.</p>
+<p>Then there was another problem: when I tried to click on something precisely or select a bit of text, the cursor would shake like crazy within a tiny range. We traced it to the speed estimate: tiny finger jitters were adding up to a high speed, which loosened the filtering and raised the gain, blowing up the jitter. The fix was to low-pass the speed first, then tune the filter and gain based on that filtered speed—more filtering at low speeds, less at high speeds. That's what the 1€ Filter idea was really supposed to do.</p>
+<p>I never read the paper closely, and I didn't calculate any parameters. My job was to describe what I saw—the bounce, the little stutters, the crazy shaking—and then try it myself and see if it felt right.</p>
+<p>I still can't name those algorithms. But I can tell when something's off after one pass: does slow scrolling stutter, does the cursor shake when I try to be precise, does it ever bounce backward?</p>
+<h2 id="once-you-know-what-you-don-t-know">Once you know what you don't know</h2>
+<p>Lately I've been seeing a few ways people use this: some have their Agent write them a daily essay about things "you might not know"; others have their Agent go through their past conversations and diagnose their blind spots. I think that's a lot more interesting than having an Agent write a few more lines of code.</p>
+<p>It's hard to notice what you don't know. That's why the paper search stuck with me: I had no idea what papers existed, but the Agent could tell me. What it gave me wasn't just a set of papers—it was a map: what this problem is called, how it breaks down, which papers to read first. Later it also put together a list of things I should brush up on. I still only skimmed it, but at least now I know where to ask when I get stuck.</p>
+<p>I used to think learning meant turning what you don't know into what you know. This time I realized the first step is admitting you don't know, then having the Agent lay that part out for you, and then trying to move forward a little. What tipped me off was still the feel of the thing.</p>
+<p>I only asked once, in one specific hole I'd fallen into. But seeing how other people do this made me realize it can be a more regular habit: instead of waiting to get stuck, have the Agent look over what I've been working on lately, or do a quick blind-spot pass before I start something new. Next time something feels off and I can't say why, I'll probably stop and ask first. And eventually, I can make it a habit—have the Agent regularly tell me what I don't know.</p>
+<p>One more thing: you can't just let an Agent thrash. It only does what your prompt tells it; thrashing away doesn't mean it'll hit the mark, and hitting the mark might just be dumb luck.</p>
+<p>I still don't understand the algorithm. But the scroll wheel finally feels right.</p>
+
+    
+    <nav class="post-nav">
+      <span></span>
+      <a class="right" href="https://yinheli.com/en/blog/2027/profession-or-job/"><span class="lbl">Older →</span><span class="ttl">Profession or Job?</span></a>
+    </nav>
+    
+    <div class="more" style="margin-top:50px">
+      <a class="more-link" href="https://yinheli.com/en/blog/">← Back to writing</a>
+    </div>
+  </article>
+  
+  
+  
+    
+      
+    
+  
+  <section class="comments" aria-labelledby="comments-title">
+    <div class="comments-head">
+      <h2 id="comments-title">Comments</h2>
+      <p>Comments live in GitHub Discussions — sign in with GitHub to join in.</p>
+    </div>
+    <div class="giscus"></div>
+    <script src="https://giscus.app/client.js"
+      data-repo="yinheli/yinheli.github.com"
+      data-repo-id="MDEwOlJlcG9zaXRvcnkzMTUzMzI5OQ=="
+      data-category="General"
+      data-category-id="DIC_kwDOAeEo884CUUss"
+      data-mapping="pathname"
+      data-strict="0"
+      data-reactions-enabled="1"
+      data-emit-metadata="0"
+      data-input-position="top"
+      data-theme="https://yinheli.com/giscus-paper.css"
+      data-lang="en"
+      data-loading="lazy"
+      crossorigin="anonymous"
+      async>
+    </script>
+  </section>
+  
+</div>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div>
+      <p class="f-name">码农 Henry</p>
+      <p class="f-line">Open-source products, client work, and notes to myself.</p>
+    </div>
+    <div>
+      <p class="f-note">Half-finished still counts as work. You only see what&#39;s missing once it&#39;s out there.</p>
+      <p class="f-fine">© 2027 · MADE WITH ZOLA · HANDCRAFTED</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://yinheli.com/js/workbench.js?h=b90ba8d404a8f4170adc" defer></script>
+</body>
+</html>

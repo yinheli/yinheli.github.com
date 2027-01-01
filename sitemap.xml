@@ -111,6 +111,10 @@
         <loc>https://yinheli.com/blog/2027/</loc>
     </url>
     <url>
+        <loc>https://yinheli.com/blog/2027/from-feel-to-paper/</loc>
+        <lastmod>2027-01-02</lastmod>
+    </url>
+    <url>
         <loc>https://yinheli.com/blog/2027/profession-or-job/</loc>
         <lastmod>2027-01-01</lastmod>
     </url>
@@ -136,6 +140,10 @@
         <loc>https://yinheli.com/en/blog/2027/</loc>
     </url>
     <url>
+        <loc>https://yinheli.com/en/blog/2027/from-feel-to-paper/</loc>
+        <lastmod>2027-01-02</lastmod>
+    </url>
+    <url>
         <loc>https://yinheli.com/en/blog/2027/profession-or-job/</loc>
         <lastmod>2027-01-01</lastmod>
     </url>
@@ -153,6 +161,9 @@
     </url>
     <url>
         <loc>https://yinheli.com/en/tags/career/</loc>
+    </url>
+    <url>
+        <loc>https://yinheli.com/en/tags/product/</loc>
     </url>
     <url>
         <loc>https://yinheli.com/en/tags/thinking/</loc>
@@ -246,6 +257,9 @@
     </url>
     <url>
         <loc>https://yinheli.com/tags/postgresql/</loc>
+    </url>
+    <url>
+        <loc>https://yinheli.com/tags/product/</loc>
     </url>
     <url>
         <loc>https://yinheli.com/tags/pytorch/</loc>
