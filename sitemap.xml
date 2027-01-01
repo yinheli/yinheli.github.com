@@ -108,10 +108,20 @@
         <lastmod>2024-06-19</lastmod>
     </url>
     <url>
+        <loc>https://yinheli.com/blog/2027/</loc>
+    </url>
+    <url>
+        <loc>https://yinheli.com/blog/2027/profession-or-job/</loc>
+        <lastmod>2027-01-01</lastmod>
+    </url>
+    <url>
         <loc>https://yinheli.com/blog/page/1/</loc>
     </url>
     <url>
         <loc>https://yinheli.com/blog/page/2/</loc>
+    </url>
+    <url>
+        <loc>https://yinheli.com/blog/page/3/</loc>
     </url>
     <url>
         <loc>https://yinheli.com/en/</loc>
@@ -120,7 +130,32 @@
         <loc>https://yinheli.com/en/about/</loc>
     </url>
     <url>
+        <loc>https://yinheli.com/en/blog/</loc>
+    </url>
+    <url>
+        <loc>https://yinheli.com/en/blog/2027/</loc>
+    </url>
+    <url>
+        <loc>https://yinheli.com/en/blog/2027/profession-or-job/</loc>
+        <lastmod>2027-01-01</lastmod>
+    </url>
+    <url>
+        <loc>https://yinheli.com/en/blog/page/1/</loc>
+    </url>
+    <url>
         <loc>https://yinheli.com/en/portfolio/</loc>
+    </url>
+    <url>
+        <loc>https://yinheli.com/en/tags/</loc>
+    </url>
+    <url>
+        <loc>https://yinheli.com/en/tags/ai/</loc>
+    </url>
+    <url>
+        <loc>https://yinheli.com/en/tags/career/</loc>
+    </url>
+    <url>
+        <loc>https://yinheli.com/en/tags/thinking/</loc>
     </url>
     <url>
         <loc>https://yinheli.com/portfolio/</loc>
@@ -132,6 +167,9 @@
         <loc>https://yinheli.com/tags/</loc>
     </url>
     <url>
+        <loc>https://yinheli.com/tags/ai/</loc>
+    </url>
+    <url>
         <loc>https://yinheli.com/tags/aliyun/</loc>
     </url>
     <url>
@@ -139,6 +177,9 @@
     </url>
     <url>
         <loc>https://yinheli.com/tags/bitbucket/</loc>
+    </url>
+    <url>
+        <loc>https://yinheli.com/tags/career/</loc>
     </url>
     <url>
         <loc>https://yinheli.com/tags/cdn/</loc>
@@ -229,6 +270,9 @@
     </url>
     <url>
         <loc>https://yinheli.com/tags/stable-diffusion/</loc>
+    </url>
+    <url>
+        <loc>https://yinheli.com/tags/thinking/</loc>
     </url>
     <url>
         <loc>https://yinheli.com/tags/transcode/</loc>
